@@ -104,7 +104,7 @@
         "t1": {
           "realm": "Luyen Khi",
           "sprite": "assets/processed/char_kim_02_t1.png",
-          "available": false,
+          "available": true,
           "hp": 880,
           "atk": 152,
           "def": 64
@@ -112,7 +112,7 @@
         "t2": {
           "realm": "Kim Dan",
           "sprite": "assets/processed/char_kim_02_t2.png",
-          "available": false,
+          "available": true,
           "hp": 2288,
           "atk": 395,
           "def": 166
@@ -120,7 +120,7 @@
         "t3": {
           "realm": "Hoa Than",
           "sprite": "assets/processed/char_kim_02_t3.png",
-          "available": false,
+          "available": true,
           "hp": 6336,
           "atk": 1094,
           "def": 460
@@ -144,7 +144,7 @@
         "t1": {
           "realm": "Luyen Khi",
           "sprite": "assets/processed/char_kim_03_t1.png",
-          "available": false,
+          "available": true,
           "hp": 1120,
           "atk": 158,
           "def": 82
@@ -152,7 +152,7 @@
         "t2": {
           "realm": "Kim Dan",
           "sprite": "assets/processed/char_kim_03_t2.png",
-          "available": false,
+          "available": true,
           "hp": 2912,
           "atk": 410,
           "def": 213
@@ -160,7 +160,7 @@
         "t3": {
           "realm": "Hoa Than",
           "sprite": "assets/processed/char_kim_03_t3.png",
-          "available": false,
+          "available": true,
           "hp": 8064,
           "atk": 1137,
           "def": 590
@@ -184,7 +184,7 @@
         "t1": {
           "realm": "Luyen Khi",
           "sprite": "assets/processed/char_kim_04_t1.png",
-          "available": false,
+          "available": true,
           "hp": 820,
           "atk": 178,
           "def": 56
@@ -192,7 +192,7 @@
         "t2": {
           "realm": "Kim Dan",
           "sprite": "assets/processed/char_kim_04_t2.png",
-          "available": false,
+          "available": true,
           "hp": 2132,
           "atk": 462,
           "def": 145
@@ -200,7 +200,7 @@
         "t3": {
           "realm": "Hoa Than",
           "sprite": "assets/processed/char_kim_04_t3.png",
-          "available": false,
+          "available": true,
           "hp": 5904,
           "atk": 1281,
           "def": 403

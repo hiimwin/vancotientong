@@ -1,0 +1,74 @@
+{
+  "source": "D:\\VibeGame\\2DAutoBattle\\assets\\raw\\sheet_char_kim_04_raw.png",
+  "parts": [
+    {
+      "name": "char_kim_04_t1",
+      "file": "char_kim_04_t1.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "source_box": [
+        89,
+        168,
+        434,
+        652
+      ],
+      "placed_box": [
+        95,
+        32,
+        321,
+        450
+      ],
+      "opaque_px": 63785,
+      "semi_px": 3342,
+      "coverage_pct": 25.61
+    },
+    {
+      "name": "char_kim_04_t2",
+      "file": "char_kim_04_t2.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "source_box": [
+        467,
+        152,
+        883,
+        655
+      ],
+      "placed_box": [
+        70,
+        32,
+        372,
+        450
+      ],
+      "opaque_px": 71708,
+      "semi_px": 4308,
+      "coverage_pct": 29.0
+    },
+    {
+      "name": "char_kim_04_t3",
+      "file": "char_kim_04_t3.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "source_box": [
+        907,
+        44,
+        1360,
+        654
+      ],
+      "placed_box": [
+        89,
+        32,
+        334,
+        450
+      ],
+      "opaque_px": 86851,
+      "semi_px": 5666,
+      "coverage_pct": 35.29
+    }
+  ]
+}

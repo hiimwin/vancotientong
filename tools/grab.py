@@ -50,7 +50,7 @@ def main():
     ap.add_argument("--canvas", type=int, default=512)
     ap.add_argument("--mode", choices=["sprite", "vfx"], default="sprite")
     ap.add_argument("--min-gap", type=float, default=0.015)
-    ap.add_argument("--max-age", type=int, default=300, help="tuoi toi da cua file (giay)")
+    ap.add_argument("--max-age", type=int, default=1800, help="tuoi toi da cua file (giay)")
     ap.add_argument("--no-split", action="store_true")
     ap.add_argument("--extra", default="", help="tham so them cho process_sheets.py")
     args = ap.parse_args()
