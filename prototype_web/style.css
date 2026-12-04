@@ -227,3 +227,68 @@ html, body { height: 100%; background: #05070b; color: var(--text);
 .hp-flash { position:absolute; inset:0; background:radial-gradient(circle,#fff,transparent 62%);
   animation:hpf .9s ease-out forwards; pointer-events:none; }
 @keyframes hpf { from{opacity:.95} to{opacity:0} }
+
+/* ===================== khung the tuong theo he ngu hanh ===================== */
+.card { position:relative; border-width:2px; overflow:hidden;
+  background:linear-gradient(180deg, rgba(22,27,37,.96), rgba(11,14,20,.97)); }
+.card::before { content:''; position:absolute; inset:0; border-radius:9px;
+  border:1px solid rgba(255,217,90,.22); pointer-events:none; }
+/* goc cham khac */
+.card::after { content:''; position:absolute; top:-1px; left:-1px; width:16px; height:16px;
+  border-top:2px solid var(--gold); border-left:2px solid var(--gold);
+  border-top-left-radius:10px; pointer-events:none; }
+.card.el-kim  { border-color:#d8d8e8; box-shadow:0 0 14px rgba(216,216,232,.16) inset; }
+.card.el-moc  { border-color:#4FBF6A; box-shadow:0 0 14px rgba(79,191,106,.18) inset; }
+.card.el-thuy { border-color:#4FA8E0; box-shadow:0 0 14px rgba(79,168,224,.18) inset; }
+.card.el-hoa  { border-color:#E8452A; box-shadow:0 0 14px rgba(232,69,42,.18) inset; }
+.card.el-tho  { border-color:#A87B4A; box-shadow:0 0 14px rgba(168,123,74,.18) inset; }
+
+.bar { height:8px; border:1px solid rgba(0,0,0,.5); position:relative; }
+.hp > i  { background:linear-gradient(180deg,#86f0a8,#2fae55); box-shadow:0 0 7px rgba(70,220,120,.5); }
+.rage > i{ background:linear-gradient(180deg,#ffe072,#ff9a2e); }
+
+/* no khi day 100% -> vien lua chay */
+.rage.full { animation:ragePulse .75s infinite; }
+.rage.full > i { background:linear-gradient(90deg,#fff3c0,#ffb03a,#ff6a1a,#ffb03a,#fff3c0);
+  background-size:220% 100%; animation:rageFlow 1.1s linear infinite;
+  box-shadow:0 0 12px #ffae3a, 0 0 22px rgba(255,120,20,.75); }
+@keyframes rageFlow { to { background-position:-220% 0; } }
+@keyframes ragePulse { 50% { box-shadow:0 0 10px rgba(255,150,40,.8); } }
+
+.card .acts .skill:not(:disabled) { box-shadow:0 0 12px rgba(255,180,60,.6); }
+.card .acts .info { background:#232c3a; }
+
+/* ---- bang chi tiet: nen go/da co trang vien vang ---- */
+#heroPanel .hp-box {
+  background:
+    radial-gradient(120% 90% at 50% 0%, rgba(255,217,90,.07), transparent 60%),
+    linear-gradient(180deg,#1b1711,#12100c 55%,#0d0b08);
+  border:2px solid #b08a2e;
+  box-shadow:0 0 0 1px rgba(255,217,90,.3) inset, 0 28px 80px rgba(0,0,0,.75);
+}
+.hp-head { border-bottom:1px solid rgba(255,217,90,.22); }
+.sk, .slot, .hp-stats > div, .hp-fig {
+  background:linear-gradient(180deg,#221d16,#171310);
+  border-color:rgba(255,217,90,.18);
+}
+/* be dung nhan vat co vong hao quang duoi chan */
+.hp-fig { position:relative; }
+.hp-fig::after { content:''; position:absolute; left:50%; bottom:10px; transform:translateX(-50%);
+  width:72%; height:26px; border-radius:50%;
+  background:radial-gradient(ellipse, rgba(255,217,90,.5), rgba(255,217,90,0) 70%);
+  animation:halo 2.4s ease-in-out infinite; }
+@keyframes halo { 50% { opacity:.55; transform:translateX(-50%) scale(1.1); } }
+
+/* ---- mobile ---- */
+@media (max-width:760px) {
+  #cards { gap:5px; padding:0 5px; }
+  .card { width:auto; flex:1; min-width:0; padding:5px 6px 6px; }
+  .card .nm { font-size:10.5px; }
+  .card .sub { font-size:9px; }
+  .card .acts button { font-size:9px; }
+  #topbar { flex-wrap:wrap; gap:5px; }
+  .tag { font-size:11px; padding:4px 8px; }
+  #resbar { top:76px; flex-wrap:wrap; }
+  .startbox { padding:28px 26px; }
+  .startbox h1 { font-size:30px; letter-spacing:.1em; }
+}

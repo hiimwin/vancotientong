@@ -16,7 +16,7 @@ const EL_LABEL = { kim: 'Kim', moc: 'Mộc', thuy: 'Thủy', hoa: 'Hỏa', tho: 
 let app, DB;
 let layerFar, layerNear, layerField, layerFx, layerWeather;
 let allies = [], enemies = [], wave = 1, mapIdx = 0;
-let shake = 0, scrolling = false, battleOn = false;
+let shake = 0, scrolling = false, battleOn = false, hitStop = 0;
 const textures = new Map();
 
 const $ = (s) => document.querySelector(s);
@@ -438,6 +438,19 @@ function stepFx(dt) {
     if (f.isSummon) {
       f.alpha = k < 0.18 ? k / 0.18 : (k > 0.75 ? (1 - k) / 0.25 : 1);
       f.y = GROUND_TOP + 120 - Math.sin(Math.min(k, 1) * Math.PI) * 26;
+    } else if (f.isText) {
+      f.y += f.vy * dt; f.x += f.vx * dt;
+      f.vy += 165 * dt;                       // trong luc -> quy dao cong
+      const hw = f.width / 2 + 8;
+      if (f.x < hw) { f.x = hw; f.vx = Math.abs(f.vx); }
+      if (f.x > W - hw) { f.x = W - hw; f.vx = -Math.abs(f.vx); }
+      const pop = k < 0.17 ? 1 + (f.pop - 1) * (k / 0.17) : f.pop - (f.pop - 1) * ((k - 0.17) / 0.83);
+      f.scale.set(pop);
+      f.alpha = k > 0.6 ? (1 - k) / 0.4 : 1;
+    } else if (f.isSlash) {
+      f.alpha = 1 - k;
+      f.rotation += dt * 7 * Math.sign(f.scale.x);
+      f.scale.set(f.scale.x * (1 + dt * 1.1), f.scale.y * (1 + dt * 1.1));
     } else {
       f.alpha = 1 - k;
       f.scale.set(f.scale.x * (1 + dt * 1.5), f.scale.y * (1 + dt * 1.5));
@@ -455,35 +468,79 @@ function banner(text) {
 /* ------------------------------------------------------------ sat thuong */
 function damage(src, dst, base) {
   if (!dst.alive) return;
-  let mult = 1;
+  let mult = 1, counter = false;
   if (src) {
-    if (DB.counter[src.element] === dst.element) mult = 1 + DB.counter_bonus;
+    if (DB.counter[src.element] === dst.element) { mult = 1 + DB.counter_bonus; counter = true; }
     else if (DB.counter[dst.element] === src.element) mult = 1 - DB.counter_bonus;
   }
+  // bao kich
+  const critChance = src ? 0.12 + (src.tier - 1) * 0.05 : 0;
+  const crit = Math.random() < critChance;
+  if (crit) mult *= 1.9;
+
   const dmg = Math.max(8, Math.round((base - dst.def * 0.35) * mult));
   dst.hp = Math.max(0, dst.hp - dmg);
   dst.rage = clamp(dst.rage + 7, 0, 100);
 
-  // chop trang khi trung don
+  // nan nhan bat sang tu the trung don
+  if (dst.state !== 'skill') { dst.state = 'hurt'; dst.t = 0; }
   dst.sprite.tint = 0xffffff;
-  dst.flash = 0.16;
-  dst.sprite.tint = mult > 1 ? 0xffd0d0 : 0xffffff;
+  dst.flash = 0.18;
+  dst.knock = (dst.side === 'ally' ? -1 : 1) * (crit ? 34 : 20);
 
-  floatText(dst.x, dst.y - 150, dmg + (mult > 1 ? ' KHẮC!' : ''),
-            mult > 1 ? 0xffd95a : 0xffffff);
+  // hit-stop: dung khung hinh tao luc va cham
+  hitStop = Math.max(hitStop, crit ? 0.075 : 0.04);
+
+  floatText(dst.x, dst.y - 150, dmg, crit ? 'crit' : counter ? 'counter' : 'normal');
 
   if (dst.hp <= 0) {
     dst.alive = false; dst.state = 'dead';
     dst.sprite.alpha = 0.25; dst.sprite.tint = 0x555555;
+    dst.sprite.rotation = (dst.side === 'ally' ? -1 : 1) * 1.2;
   }
 }
 
-function floatText(x, y, text, color) {
-  const t = new PIXI.Text({ text, style: {
-    fill: color, fontSize: 30, fontWeight: '800',
-    stroke: { color: 0x000000, width: 5 } } });
-  t.anchor.set(0.5); t.x = x; t.y = y;
-  t.life = 0; t.maxLife = 0.85; t.vy = -70;
+/* Vet chem cong phat sang truoc mat nhan vat */
+function slashArc(u, tgt) {
+  const g = new PIXI.Graphics();
+  const dir = u.side === 'ally' ? 1 : -1;
+  const col = EL_COLOR[u.element] || 0xffffff;
+  const R = 108;
+  for (let k = 0; k < 3; k++) {
+    const w = 15 - k * 4.5, r = R - k * 11;
+    g.arc(0, 0, r, -1.05, 1.05).stroke({
+      color: k === 1 ? 0xffffff : col, width: w, alpha: 0.9 - k * 0.2, cap: 'round' });
+  }
+  g.x = tgt.x - dir * 46; g.y = tgt.y - 112;
+  g.scale.x = dir;
+  g.rotation = -0.5;
+  g.blendMode = 'add';
+  g.life = 0; g.maxLife = 0.26; g.isSlash = true;
+  layerFx.addChild(g);
+}
+
+function floatText(x, y, value, kind) {
+  const style = {
+    normal:  { fill: 0xffffff, size: 31, label: '' },
+    counter: { fill: 0xffd95a, size: 37, label: 'KHẮC CHẾ!' },
+    crit:    { fill: 0xff9a2e, size: 46, label: 'BẠO KÍCH!' },
+    heal:    { fill: 0x86f0a8, size: 33, label: '' },
+  }[kind] || { fill: 0xffffff, size: 31, label: '' };
+
+  const txt = (kind === 'heal' ? '+' : '') + value + (style.label ? ' ' + style.label : '');
+  const t = new PIXI.Text({ text: txt, style: {
+    fill: style.fill, fontSize: style.size, fontWeight: '900',
+    stroke: { color: 0x000000, width: 6, join: 'round' } } });
+  t.anchor.set(0.5);
+  // giu chu trong khung hinh, khong tran mep
+  const half = t.width / 2 + 12;
+  t.x = clamp(x + rnd(-22, 22), half, W - half);
+  t.y = clamp(y, 60, H - 40);
+  t.life = 0; t.maxLife = kind === 'crit' ? 1.15 : 0.9;
+  t.vy = kind === 'crit' ? -118 : -84;
+  t.vx = rnd(-34, 34);                 // bay cong
+  t.pop = kind === 'crit' ? 1.6 : 1.15;
+  t.isText = true;
   layerFx.addChild(t);
 }
 
@@ -491,12 +548,16 @@ function floatText(x, y, text, color) {
    VONG LAP TRAN DAU
    ======================================================================= */
 function tick(ticker) {
-  const dt = Math.min(ticker.deltaMS / 1000, 0.05);
-  stepWeather(dt);
-  stepFx(dt);
+  const raw = Math.min(ticker.deltaMS / 1000, 0.05);
+  // hit-stop: dong bang tran dau vai chuc ms de don danh co luc
+  let dt = raw;
+  if (hitStop > 0) { hitStop = Math.max(0, hitStop - raw); dt = 0; }
 
-  if (scrolling) { stepScroll(dt); }
-  else if (battleOn) { stepBattle(dt); }
+  stepWeather(raw);
+  stepFx(raw);
+
+  if (scrolling) { stepScroll(raw); }
+  else if (battleOn && dt > 0) { stepBattle(dt); }
 
   for (const u of [...allies, ...enemies]) {
     if (u.flash > 0) { u.flash -= dt; if (u.flash <= 0) u.sprite.tint = 0xffffff; }
@@ -516,47 +577,78 @@ function stepBattle(dt) {
   for (const u of [...allies, ...enemies]) {
     if (!u.alive) continue;
     u.t += dt;
+    const dir = u.side === 'ally' ? 1 : -1;      // huong mat
+    const S0 = 0.62;
+    const setPose = (sx, sy, rot) => {
+      u.sprite.scale.x = dir * S0 * sx;
+      u.sprite.scale.y = S0 * sy;
+      u.sprite.rotation = dir * (rot || 0);
+    };
 
     if (u.state === 'idle') {
-      // nhun tho: co gian truc Y nhe
-      const b = 1 + Math.sin(u.t * 3.1 + u.slot) * 0.035;
-      u.sprite.scale.y = 0.62 * b;
-      u.sprite.scale.x = (u.side === 'ally' ? 0.62 : -0.62) * (2 - b);
+      // nhip tho + lac lu vu khi
+      const b = Math.sin(u.t * 3.1 + u.slot);
+      setPose(1 - b * 0.03, 1 + b * 0.035, Math.sin(u.t * 1.7 + u.slot) * 0.022);
       u.x += (u.homeX - u.x) * Math.min(1, dt * 7);
       u.y += (u.homeY - u.y) * Math.min(1, dt * 7);
 
       u.atkCd -= dt * (u.speed / 110);
       if (u.atkCd <= 0) {
         const tgt = pickTarget(u);
-        if (tgt) { u.target = tgt; u.state = 'dash'; u.t = 0; }
+        if (tgt) { u.target = tgt; u.state = 'windup'; u.t = 0; }
       }
-      // quai tu dong tung chieu khi day no
       if (u.side === 'enemy' && u.rage >= 100) doSkill(u);
+
+    } else if (u.state === 'windup') {
+      // lay da: nga ra sau, nhun xuong
+      const k = Math.min(u.t / 0.12, 1);
+      setPose(1 + k * 0.12, 1 - k * 0.1, -k * 0.26);
+      u.x = u.homeX - dir * k * 26;
+      if (u.t >= 0.12) { u.state = 'dash'; u.t = 0; }
 
     } else if (u.state === 'dash') {
       const tg = u.target;
-      if (!tg || !tg.alive) { u.state = 'idle'; u.atkCd = rnd(0.5, 1.2); continue; }
-      const tx = tg.x + (u.side === 'ally' ? -92 : 92);
-      u.x += (tx - u.x) * Math.min(1, dt * 11);
-      u.y += (tg.y - u.y) * Math.min(1, dt * 11);
-      if (Math.abs(u.x - tx) < 14 || u.t > 0.6) {
+      if (!tg || !tg.alive) { u.state = 'idle'; u.atkCd = rnd(0.5, 1.2); setPose(1, 1, 0); continue; }
+      const tx = tg.x - dir * 96;
+      u.x += (tx - u.x) * Math.min(1, dt * 16);
+      u.y += (tg.y - u.y) * Math.min(1, dt * 13);
+      setPose(1.1, 0.94, 0.2);                   // chom toi truoc
+      if (Math.abs(u.x - tx) < 18 || u.t > 0.45) {
+        u.state = 'strike'; u.t = 0;
+        slashArc(u, tg);
         damage(u, tg, u.atk);
-        burstVfx(tg.x + (u.side === 'ally' ? -40 : 40), tg.y - 110, u.element, false);
-        shake = Math.max(shake, 9);
+        burstVfx(tg.x - dir * 40, tg.y - 110, u.element, false);
+        shake = Math.max(shake, 13);
         u.rage = clamp(u.rage + 16, 0, 100);
-        u.state = 'back'; u.t = 0;
       }
+
+    } else if (u.state === 'strike') {
+      // vung manh: keo dai nguoi ve phia truoc roi thu ve
+      const k = Math.min(u.t / 0.2, 1);
+      const punch = Math.sin(k * Math.PI);
+      setPose(1 + punch * 0.2, 1 - punch * 0.12, 0.34 - k * 0.3);
+      u.x += dir * punch * 7;
+      if (u.t >= 0.2) { u.state = 'back'; u.t = 0; }
+
     } else if (u.state === 'back') {
-      u.x += (u.homeX - u.x) * Math.min(1, dt * 7);
-      u.y += (u.homeY - u.y) * Math.min(1, dt * 7);
-      if (u.t > 0.42) { u.state = 'idle'; u.atkCd = rnd(1.1, 2.3); u.t = 0; }
+      u.x += (u.homeX - u.x) * Math.min(1, dt * 8);
+      u.y += (u.homeY - u.y) * Math.min(1, dt * 8);
+      setPose(1, 1, 0);
+      if (u.t > 0.4) { u.state = 'idle'; u.atkCd = rnd(1.1, 2.3); u.t = 0; }
+
+    } else if (u.state === 'hurt') {
+      // giat lui, nga ngua
+      const k = Math.min(u.t / 0.26, 1);
+      const w = 1 - k;
+      setPose(1 - w * 0.08, 1 + w * 0.06, -w * 0.3);
+      u.x += (u.knock || 0) * w * dt * 9;
+      u.x += (u.homeX - u.x) * Math.min(1, dt * 4);
+      if (u.t >= 0.26) { u.state = 'idle'; u.t = 0; u.knock = 0; }
 
     } else if (u.state === 'skill') {
-      // nhay bat len khong trung
       const k = Math.min(u.t / 1.25, 1);
       u.y = u.homeY - Math.sin(k * Math.PI) * 150;
-      u.sprite.scale.y = 0.62 * 1.16;
-      u.sprite.scale.x = (u.side === 'ally' ? 0.62 : -0.62) * 1.16;
+      setPose(1.16, 1.16, -Math.sin(k * Math.PI) * 0.22);
       if (!u.firedSkill && k > 0.42) {
         u.firedSkill = true;
         burstVfx(u.side === 'ally' ? W * 0.62 : W * 0.38, GROUND_TOP + 130, u.element, true);
@@ -571,7 +663,7 @@ function stepBattle(dt) {
   }
 
   if (enemies.every(e => !e.alive)) { battleOn = false; nextWave(); }
-  else if (allies.every(a => !a.alive)) { battleOn = false; banner('BẠI TRẬN'); setTimeout(restart, 1600); }
+  else if (allies.every(a => !a.alive)) { battleOn = false; banner('BẠI TRẬN'); setTimeout(() => restart(), 1600); }
 }
 
 function pickTarget(u) {
@@ -719,7 +811,7 @@ function buildCards() {
   const host = $('#cards'); host.innerHTML = '';
   allies.forEach((u) => {
     const c = document.createElement('div');
-    c.className = 'card'; c.dataset.slot = u.slot;
+    c.className = 'card el-' + u.element; c.dataset.slot = u.slot;
     c.innerHTML = `
       <div class="nm"><span class="dot" style="background:${hex(EL_COLOR[u.element])}"></span>${u.name}</div>
       <div class="sub"><span>${EL_LABEL[u.element]}</span><span class="rl">${DB.tier_names['t' + u.tier]}</span></div>
@@ -743,6 +835,7 @@ function refreshCards() {
     c.classList.toggle('dead', !u.alive);
     c.querySelector('.hp > i').style.width = (u.hp / u.maxHp * 100) + '%';
     c.querySelector('.rage > i').style.width = u.rage + '%';
+    c.querySelector('.rage').classList.toggle('full', u.rage >= 100);
     c.querySelector('.rl').textContent = DB.tier_names['t' + u.tier];
     c.querySelector('.skill').disabled = !(u.alive && u.rage >= 100 && !u.usingSkill);
   });
