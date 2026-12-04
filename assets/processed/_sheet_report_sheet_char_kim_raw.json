@@ -1,0 +1,74 @@
+{
+  "source": "assets/raw/sheet_char_kim_raw.png",
+  "parts": [
+    {
+      "name": "char_kim_t1",
+      "file": "char_kim_t1.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "source_box": [
+        149,
+        189,
+        389,
+        648
+      ],
+      "placed_box": [
+        138,
+        32,
+        235,
+        450
+      ],
+      "opaque_px": 53780,
+      "semi_px": 3044,
+      "coverage_pct": 21.68
+    },
+    {
+      "name": "char_kim_t2",
+      "file": "char_kim_t2.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "source_box": [
+        519,
+        156,
+        859,
+        649
+      ],
+      "placed_box": [
+        101,
+        32,
+        310,
+        450
+      ],
+      "opaque_px": 67437,
+      "semi_px": 2942,
+      "coverage_pct": 26.85
+    },
+    {
+      "name": "char_kim_t3",
+      "file": "char_kim_t3.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "source_box": [
+        922,
+        113,
+        1323,
+        648
+      ],
+      "placed_box": [
+        87,
+        32,
+        337,
+        450
+      ],
+      "opaque_px": 80084,
+      "semi_px": 5239,
+      "coverage_pct": 32.55
+    }
+  ]
+}

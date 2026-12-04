@@ -1,0 +1,74 @@
+{
+  "source": "D:\\VibeGame\\2DAutoBattle\\assets\\raw\\sheet_char_tho_raw.png",
+  "parts": [
+    {
+      "name": "char_tho_01_t1",
+      "file": "char_tho_01_t1.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "source_box": [
+        164,
+        163,
+        375,
+        652
+      ],
+      "placed_box": [
+        159,
+        32,
+        194,
+        450
+      ],
+      "opaque_px": 51245,
+      "semi_px": 2806,
+      "coverage_pct": 20.62
+    },
+    {
+      "name": "char_tho_01_t2",
+      "file": "char_tho_01_t2.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "source_box": [
+        465,
+        124,
+        847,
+        653
+      ],
+      "placed_box": [
+        93,
+        32,
+        325,
+        450
+      ],
+      "opaque_px": 90036,
+      "semi_px": 2917,
+      "coverage_pct": 35.46
+    },
+    {
+      "name": "char_tho_01_t3",
+      "file": "char_tho_01_t3.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "source_box": [
+        896,
+        72,
+        1347,
+        655
+      ],
+      "placed_box": [
+        82,
+        32,
+        348,
+        450
+      ],
+      "opaque_px": 91125,
+      "semi_px": 4888,
+      "coverage_pct": 36.63
+    }
+  ]
+}

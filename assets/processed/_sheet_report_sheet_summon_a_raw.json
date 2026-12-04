@@ -1,0 +1,51 @@
+{
+  "source": "assets/raw/sheet_summon_a_raw.png",
+  "parts": [
+    {
+      "name": "summon_bachho",
+      "file": "summon_bachho.png",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "source_box": [
+        24,
+        148,
+        687,
+        703
+      ],
+      "placed_box": [
+        61,
+        209,
+        901,
+        754
+      ],
+      "opaque_px": 423339,
+      "semi_px": 8458,
+      "coverage_pct": 41.18
+    },
+    {
+      "name": "summon_thanhlong",
+      "file": "summon_thanhlong.png",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "source_box": [
+        763,
+        72,
+        1350,
+        727
+      ],
+      "placed_box": [
+        108,
+        62,
+        807,
+        901
+      ],
+      "opaque_px": 462190,
+      "semi_px": 10935,
+      "coverage_pct": 45.12
+    }
+  ]
+}

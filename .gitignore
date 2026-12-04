@@ -1,0 +1,19 @@
+# phu thuoc
+node_modules/
+
+# Firebase
+.firebase/
+*.log
+firebase-debug.log
+
+# anh goc tu Google Flow (nang, chi dung de cat ra assets/processed)
+assets/raw/
+
+# ban build web (sinh lai bang: python tools/build_web.py --optimize)
+public/
+
+# tam
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

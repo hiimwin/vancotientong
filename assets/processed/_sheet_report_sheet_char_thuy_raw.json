@@ -1,0 +1,74 @@
+{
+  "source": "D:\\VibeGame\\2DAutoBattle\\assets\\raw\\sheet_char_thuy_raw.png",
+  "parts": [
+    {
+      "name": "char_thuy_01_t1",
+      "file": "char_thuy_01_t1.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "source_box": [
+        158,
+        165,
+        400,
+        650
+      ],
+      "placed_box": [
+        143,
+        32,
+        225,
+        450
+      ],
+      "opaque_px": 52974,
+      "semi_px": 2850,
+      "coverage_pct": 21.3
+    },
+    {
+      "name": "char_thuy_01_t2",
+      "file": "char_thuy_01_t2.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "source_box": [
+        482,
+        120,
+        888,
+        649
+      ],
+      "placed_box": [
+        83,
+        32,
+        345,
+        450
+      ],
+      "opaque_px": 73882,
+      "semi_px": 5218,
+      "coverage_pct": 30.17
+    },
+    {
+      "name": "char_thuy_01_t3",
+      "file": "char_thuy_01_t3.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "source_box": [
+        915,
+        76,
+        1335,
+        650
+      ],
+      "placed_box": [
+        91,
+        32,
+        329,
+        450
+      ],
+      "opaque_px": 103516,
+      "semi_px": 3866,
+      "coverage_pct": 40.96
+    }
+  ]
+}

@@ -1,0 +1,1001 @@
+{
+  "version": 1,
+  "elements": {
+    "kim": {
+      "label": "Kim",
+      "color": "#E8E8F0",
+      "accent": "#FFD95A",
+      "role": "Sat thuong don muc tieu",
+      "summon": "bachho"
+    },
+    "moc": {
+      "label": "Moc",
+      "color": "#4FBF6A",
+      "accent": "#C8F0A0",
+      "role": "Hoi phuc / Tang ich",
+      "summon": "thanhlong"
+    },
+    "thuy": {
+      "label": "Thuy",
+      "color": "#4FA8E0",
+      "accent": "#BFE8FF",
+      "role": "Khong che dien rong",
+      "summon": "huyenvu"
+    },
+    "hoa": {
+      "label": "Hoa",
+      "color": "#E8452A",
+      "accent": "#FFB03A",
+      "role": "Sat thuong dien rong",
+      "summon": "chutuoc"
+    },
+    "tho": {
+      "label": "Tho",
+      "color": "#A87B4A",
+      "accent": "#E0C070",
+      "role": "Do don / Khien",
+      "summon": "cuvien"
+    }
+  },
+  "counter": {
+    "kim": "moc",
+    "moc": "tho",
+    "tho": "thuy",
+    "thuy": "hoa",
+    "hoa": "kim"
+  },
+  "counter_bonus": 0.25,
+  "tier_names": {
+    "t1": "Luyen Khi",
+    "t2": "Kim Dan",
+    "t3": "Hoa Than"
+  },
+  "characters": [
+    {
+      "id": "kim_01",
+      "name": "Thien Kiem Tu",
+      "element": "kim",
+      "role": "Kiem tu chu luc, bao kich cao",
+      "rarity": "SSR",
+      "speed": 118,
+      "counters": "moc",
+      "summon": "bachho",
+      "tiers": {
+        "t1": {
+          "realm": "Luyen Khi",
+          "sprite": "assets/processed/char_kim_01_t1.png",
+          "available": true,
+          "hp": 980,
+          "atk": 165,
+          "def": 70
+        },
+        "t2": {
+          "realm": "Kim Dan",
+          "sprite": "assets/processed/char_kim_01_t2.png",
+          "available": true,
+          "hp": 2548,
+          "atk": 429,
+          "def": 182
+        },
+        "t3": {
+          "realm": "Hoa Than",
+          "sprite": "assets/processed/char_kim_01_t3.png",
+          "available": true,
+          "hp": 7056,
+          "atk": 1188,
+          "def": 504
+        }
+      },
+      "skill_pose": {
+        "sprite": "assets/processed/char_kim_01_skill.png",
+        "available": false
+      }
+    },
+    {
+      "id": "kim_02",
+      "name": "Bach Y Kiem Co",
+      "element": "kim",
+      "role": "Nu song kiem, danh nhanh lien hoan",
+      "rarity": "SR",
+      "speed": 126,
+      "counters": "moc",
+      "summon": "bachho",
+      "tiers": {
+        "t1": {
+          "realm": "Luyen Khi",
+          "sprite": "assets/processed/char_kim_02_t1.png",
+          "available": false,
+          "hp": 880,
+          "atk": 152,
+          "def": 64
+        },
+        "t2": {
+          "realm": "Kim Dan",
+          "sprite": "assets/processed/char_kim_02_t2.png",
+          "available": false,
+          "hp": 2288,
+          "atk": 395,
+          "def": 166
+        },
+        "t3": {
+          "realm": "Hoa Than",
+          "sprite": "assets/processed/char_kim_02_t3.png",
+          "available": false,
+          "hp": 6336,
+          "atk": 1094,
+          "def": 460
+        }
+      },
+      "skill_pose": {
+        "sprite": "assets/processed/char_kim_02_skill.png",
+        "available": false
+      }
+    },
+    {
+      "id": "kim_03",
+      "name": "Kim Cang Dao Khach",
+      "element": "kim",
+      "role": "Dai dao ban rong, chem manh",
+      "rarity": "SR",
+      "speed": 96,
+      "counters": "moc",
+      "summon": "bachho",
+      "tiers": {
+        "t1": {
+          "realm": "Luyen Khi",
+          "sprite": "assets/processed/char_kim_03_t1.png",
+          "available": false,
+          "hp": 1120,
+          "atk": 158,
+          "def": 82
+        },
+        "t2": {
+          "realm": "Kim Dan",
+          "sprite": "assets/processed/char_kim_03_t2.png",
+          "available": false,
+          "hp": 2912,
+          "atk": 410,
+          "def": 213
+        },
+        "t3": {
+          "realm": "Hoa Than",
+          "sprite": "assets/processed/char_kim_03_t3.png",
+          "available": false,
+          "hp": 8064,
+          "atk": 1137,
+          "def": 590
+        }
+      },
+      "skill_pose": {
+        "sprite": "assets/processed/char_kim_03_skill.png",
+        "available": false
+      }
+    },
+    {
+      "id": "kim_04",
+      "name": "Tu Dien Thich Khach",
+      "element": "kim",
+      "role": "Sat thu doan kiem, xuyen giap",
+      "rarity": "SR",
+      "speed": 138,
+      "counters": "moc",
+      "summon": "bachho",
+      "tiers": {
+        "t1": {
+          "realm": "Luyen Khi",
+          "sprite": "assets/processed/char_kim_04_t1.png",
+          "available": false,
+          "hp": 820,
+          "atk": 178,
+          "def": 56
+        },
+        "t2": {
+          "realm": "Kim Dan",
+          "sprite": "assets/processed/char_kim_04_t2.png",
+          "available": false,
+          "hp": 2132,
+          "atk": 462,
+          "def": 145
+        },
+        "t3": {
+          "realm": "Hoa Than",
+          "sprite": "assets/processed/char_kim_04_t3.png",
+          "available": false,
+          "hp": 5904,
+          "atk": 1281,
+          "def": 403
+        }
+      },
+      "skill_pose": {
+        "sprite": "assets/processed/char_kim_04_skill.png",
+        "available": false
+      }
+    },
+    {
+      "id": "moc_01",
+      "name": "Duoc Vuong Tien Tu",
+      "element": "moc",
+      "role": "Dan su chu luc, hoi mau toan doi",
+      "rarity": "SSR",
+      "speed": 110,
+      "counters": "tho",
+      "summon": "thanhlong",
+      "tiers": {
+        "t1": {
+          "realm": "Luyen Khi",
+          "sprite": "assets/processed/char_moc_01_t1.png",
+          "available": true,
+          "hp": 900,
+          "atk": 118,
+          "def": 68
+        },
+        "t2": {
+          "realm": "Kim Dan",
+          "sprite": "assets/processed/char_moc_01_t2.png",
+          "available": true,
+          "hp": 2340,
+          "atk": 306,
+          "def": 176
+        },
+        "t3": {
+          "realm": "Hoa Than",
+          "sprite": "assets/processed/char_moc_01_t3.png",
+          "available": true,
+          "hp": 6480,
+          "atk": 849,
+          "def": 489
+        }
+      },
+      "skill_pose": {
+        "sprite": "assets/processed/char_moc_01_skill.png",
+        "available": false
+      }
+    },
+    {
+      "id": "moc_02",
+      "name": "Thanh Truc Dao Nhan",
+      "element": "moc",
+      "role": "Lao dao si, giai doc va tang ich",
+      "rarity": "SR",
+      "speed": 104,
+      "counters": "tho",
+      "summon": "thanhlong",
+      "tiers": {
+        "t1": {
+          "realm": "Luyen Khi",
+          "sprite": "assets/processed/char_moc_02_t1.png",
+          "available": false,
+          "hp": 940,
+          "atk": 112,
+          "def": 74
+        },
+        "t2": {
+          "realm": "Kim Dan",
+          "sprite": "assets/processed/char_moc_02_t2.png",
+          "available": false,
+          "hp": 2444,
+          "atk": 291,
+          "def": 192
+        },
+        "t3": {
+          "realm": "Hoa Than",
+          "sprite": "assets/processed/char_moc_02_t3.png",
+          "available": false,
+          "hp": 6768,
+          "atk": 806,
+          "def": 532
+        }
+      },
+      "skill_pose": {
+        "sprite": "assets/processed/char_moc_02_skill.png",
+        "available": false
+      }
+    },
+    {
+      "id": "moc_03",
+      "name": "Linh Diep Tieu Muoi",
+      "element": "moc",
+      "role": "Sao truc goi buom, hoi mau theo thoi gian",
+      "rarity": "SR",
+      "speed": 122,
+      "counters": "tho",
+      "summon": "thanhlong",
+      "tiers": {
+        "t1": {
+          "realm": "Luyen Khi",
+          "sprite": "assets/processed/char_moc_03_t1.png",
+          "available": false,
+          "hp": 850,
+          "atk": 108,
+          "def": 60
+        },
+        "t2": {
+          "realm": "Kim Dan",
+          "sprite": "assets/processed/char_moc_03_t2.png",
+          "available": false,
+          "hp": 2210,
+          "atk": 280,
+          "def": 156
+        },
+        "t3": {
+          "realm": "Hoa Than",
+          "sprite": "assets/processed/char_moc_03_t3.png",
+          "available": false,
+          "hp": 6120,
+          "atk": 777,
+          "def": 432
+        }
+      },
+      "skill_pose": {
+        "sprite": "assets/processed/char_moc_03_skill.png",
+        "available": false
+      }
+    },
+    {
+      "id": "moc_04",
+      "name": "Van Doc Ton Gia",
+      "element": "moc",
+      "role": "Luyen doc, gay sat thuong theo thoi gian",
+      "rarity": "SR",
+      "speed": 112,
+      "counters": "tho",
+      "summon": "thanhlong",
+      "tiers": {
+        "t1": {
+          "realm": "Luyen Khi",
+          "sprite": "assets/processed/char_moc_04_t1.png",
+          "available": false,
+          "hp": 890,
+          "atk": 140,
+          "def": 62
+        },
+        "t2": {
+          "realm": "Kim Dan",
+          "sprite": "assets/processed/char_moc_04_t2.png",
+          "available": false,
+          "hp": 2314,
+          "atk": 364,
+          "def": 161
+        },
+        "t3": {
+          "realm": "Hoa Than",
+          "sprite": "assets/processed/char_moc_04_t3.png",
+          "available": false,
+          "hp": 6408,
+          "atk": 1008,
+          "def": 446
+        }
+      },
+      "skill_pose": {
+        "sprite": "assets/processed/char_moc_04_skill.png",
+        "available": false
+      }
+    },
+    {
+      "id": "thuy_01",
+      "name": "Huyen Bang Phu Su",
+      "element": "thuy",
+      "role": "Phu chu su chu luc, dong bang dien rong",
+      "rarity": "SSR",
+      "speed": 114,
+      "counters": "hoa",
+      "summon": "huyenvu",
+      "tiers": {
+        "t1": {
+          "realm": "Luyen Khi",
+          "sprite": "assets/processed/char_thuy_01_t1.png",
+          "available": true,
+          "hp": 870,
+          "atk": 146,
+          "def": 62
+        },
+        "t2": {
+          "realm": "Kim Dan",
+          "sprite": "assets/processed/char_thuy_01_t2.png",
+          "available": true,
+          "hp": 2262,
+          "atk": 379,
+          "def": 161
+        },
+        "t3": {
+          "realm": "Hoa Than",
+          "sprite": "assets/processed/char_thuy_01_t3.png",
+          "available": true,
+          "hp": 6264,
+          "atk": 1051,
+          "def": 446
+        }
+      },
+      "skill_pose": {
+        "sprite": "assets/processed/char_thuy_01_skill.png",
+        "available": false
+      }
+    },
+    {
+      "id": "thuy_02",
+      "name": "Bich Thuy Thanh Nu",
+      "element": "thuy",
+      "role": "Truong ngoc, lam cham va giam phong",
+      "rarity": "SR",
+      "speed": 116,
+      "counters": "hoa",
+      "summon": "huyenvu",
+      "tiers": {
+        "t1": {
+          "realm": "Luyen Khi",
+          "sprite": "assets/processed/char_thuy_02_t1.png",
+          "available": false,
+          "hp": 860,
+          "atk": 138,
+          "def": 64
+        },
+        "t2": {
+          "realm": "Kim Dan",
+          "sprite": "assets/processed/char_thuy_02_t2.png",
+          "available": false,
+          "hp": 2236,
+          "atk": 358,
+          "def": 166
+        },
+        "t3": {
+          "realm": "Hoa Than",
+          "sprite": "assets/processed/char_thuy_02_t3.png",
+          "available": false,
+          "hp": 6192,
+          "atk": 993,
+          "def": 460
+        }
+      },
+      "skill_pose": {
+        "sprite": "assets/processed/char_thuy_02_skill.png",
+        "available": false
+      }
+    },
+    {
+      "id": "thuy_03",
+      "name": "Han Suong Cam Su",
+      "element": "thuy",
+      "role": "Co cam tao song am bang gia",
+      "rarity": "SR",
+      "speed": 124,
+      "counters": "hoa",
+      "summon": "huyenvu",
+      "tiers": {
+        "t1": {
+          "realm": "Luyen Khi",
+          "sprite": "assets/processed/char_thuy_03_t1.png",
+          "available": false,
+          "hp": 830,
+          "atk": 134,
+          "def": 58
+        },
+        "t2": {
+          "realm": "Kim Dan",
+          "sprite": "assets/processed/char_thuy_03_t2.png",
+          "available": false,
+          "hp": 2158,
+          "atk": 348,
+          "def": 150
+        },
+        "t3": {
+          "realm": "Hoa Than",
+          "sprite": "assets/processed/char_thuy_03_t3.png",
+          "available": false,
+          "hp": 5976,
+          "atk": 964,
+          "def": 417
+        }
+      },
+      "skill_pose": {
+        "sprite": "assets/processed/char_thuy_03_skill.png",
+        "available": false
+      }
+    },
+    {
+      "id": "thuy_04",
+      "name": "Thuong Hai Lao To",
+      "element": "thuy",
+      "role": "Dinh ba hai than, day lui doi hinh",
+      "rarity": "SR",
+      "speed": 100,
+      "counters": "hoa",
+      "summon": "huyenvu",
+      "tiers": {
+        "t1": {
+          "realm": "Luyen Khi",
+          "sprite": "assets/processed/char_thuy_04_t1.png",
+          "available": false,
+          "hp": 1010,
+          "atk": 144,
+          "def": 78
+        },
+        "t2": {
+          "realm": "Kim Dan",
+          "sprite": "assets/processed/char_thuy_04_t2.png",
+          "available": false,
+          "hp": 2626,
+          "atk": 374,
+          "def": 202
+        },
+        "t3": {
+          "realm": "Hoa Than",
+          "sprite": "assets/processed/char_thuy_04_t3.png",
+          "available": false,
+          "hp": 7272,
+          "atk": 1036,
+          "def": 561
+        }
+      },
+      "skill_pose": {
+        "sprite": "assets/processed/char_thuy_04_skill.png",
+        "available": false
+      }
+    },
+    {
+      "id": "hoa_01",
+      "name": "Xich Viem Chien Than",
+      "element": "hoa",
+      "role": "Hoa tu chu luc, truong thuong lua",
+      "rarity": "SSR",
+      "speed": 120,
+      "counters": "kim",
+      "summon": "chutuoc",
+      "tiers": {
+        "t1": {
+          "realm": "Luyen Khi",
+          "sprite": "assets/processed/char_hoa_01_t1.png",
+          "available": true,
+          "hp": 890,
+          "atk": 182,
+          "def": 58
+        },
+        "t2": {
+          "realm": "Kim Dan",
+          "sprite": "assets/processed/char_hoa_01_t2.png",
+          "available": true,
+          "hp": 2314,
+          "atk": 473,
+          "def": 150
+        },
+        "t3": {
+          "realm": "Hoa Than",
+          "sprite": "assets/processed/char_hoa_01_t3.png",
+          "available": true,
+          "hp": 6408,
+          "atk": 1310,
+          "def": 417
+        }
+      },
+      "skill_pose": {
+        "sprite": "assets/processed/char_hoa_01_skill.png",
+        "available": false
+      }
+    },
+    {
+      "id": "hoa_02",
+      "name": "Phuong Vu Nu De",
+      "element": "hoa",
+      "role": "Song luan lua, no dien rong",
+      "rarity": "SR",
+      "speed": 128,
+      "counters": "kim",
+      "summon": "chutuoc",
+      "tiers": {
+        "t1": {
+          "realm": "Luyen Khi",
+          "sprite": "assets/processed/char_hoa_02_t1.png",
+          "available": false,
+          "hp": 860,
+          "atk": 174,
+          "def": 60
+        },
+        "t2": {
+          "realm": "Kim Dan",
+          "sprite": "assets/processed/char_hoa_02_t2.png",
+          "available": false,
+          "hp": 2236,
+          "atk": 452,
+          "def": 156
+        },
+        "t3": {
+          "realm": "Hoa Than",
+          "sprite": "assets/processed/char_hoa_02_t3.png",
+          "available": false,
+          "hp": 6192,
+          "atk": 1252,
+          "def": 432
+        }
+      },
+      "skill_pose": {
+        "sprite": "assets/processed/char_hoa_02_skill.png",
+        "available": false
+      }
+    },
+    {
+      "id": "hoa_03",
+      "name": "Liet Hoa Cuong Tang",
+      "element": "hoa",
+      "role": "Vo tang thien truong, vua danh vua chiu",
+      "rarity": "SR",
+      "speed": 102,
+      "counters": "kim",
+      "summon": "chutuoc",
+      "tiers": {
+        "t1": {
+          "realm": "Luyen Khi",
+          "sprite": "assets/processed/char_hoa_03_t1.png",
+          "available": false,
+          "hp": 990,
+          "atk": 160,
+          "def": 74
+        },
+        "t2": {
+          "realm": "Kim Dan",
+          "sprite": "assets/processed/char_hoa_03_t2.png",
+          "available": false,
+          "hp": 2574,
+          "atk": 416,
+          "def": 192
+        },
+        "t3": {
+          "realm": "Hoa Than",
+          "sprite": "assets/processed/char_hoa_03_t3.png",
+          "available": false,
+          "hp": 7128,
+          "atk": 1152,
+          "def": 532
+        }
+      },
+      "skill_pose": {
+        "sprite": "assets/processed/char_hoa_03_skill.png",
+        "available": false
+      }
+    },
+    {
+      "id": "hoa_04",
+      "name": "Phan Thien Tan Nhan",
+      "element": "hoa",
+      "role": "Ho lo phun lua, thieu dot keo dai",
+      "rarity": "SR",
+      "speed": 116,
+      "counters": "kim",
+      "summon": "chutuoc",
+      "tiers": {
+        "t1": {
+          "realm": "Luyen Khi",
+          "sprite": "assets/processed/char_hoa_04_t1.png",
+          "available": false,
+          "hp": 840,
+          "atk": 176,
+          "def": 54
+        },
+        "t2": {
+          "realm": "Kim Dan",
+          "sprite": "assets/processed/char_hoa_04_t2.png",
+          "available": false,
+          "hp": 2184,
+          "atk": 457,
+          "def": 140
+        },
+        "t3": {
+          "realm": "Hoa Than",
+          "sprite": "assets/processed/char_hoa_04_t3.png",
+          "available": false,
+          "hp": 6048,
+          "atk": 1267,
+          "def": 388
+        }
+      },
+      "skill_pose": {
+        "sprite": "assets/processed/char_hoa_04_skill.png",
+        "available": false
+      }
+    },
+    {
+      "id": "tho_01",
+      "name": "Ban Thach Cu Ve",
+      "element": "tho",
+      "role": "The tu chu luc, khien da khong lo",
+      "rarity": "SSR",
+      "speed": 84,
+      "counters": "thuy",
+      "summon": "cuvien",
+      "tiers": {
+        "t1": {
+          "realm": "Luyen Khi",
+          "sprite": "assets/processed/char_tho_01_t1.png",
+          "available": true,
+          "hp": 1350,
+          "atk": 124,
+          "def": 108
+        },
+        "t2": {
+          "realm": "Kim Dan",
+          "sprite": "assets/processed/char_tho_01_t2.png",
+          "available": true,
+          "hp": 3510,
+          "atk": 322,
+          "def": 280
+        },
+        "t3": {
+          "realm": "Hoa Than",
+          "sprite": "assets/processed/char_tho_01_t3.png",
+          "available": true,
+          "hp": 9720,
+          "atk": 892,
+          "def": 777
+        }
+      },
+      "skill_pose": {
+        "sprite": "assets/processed/char_tho_01_skill.png",
+        "available": false
+      }
+    },
+    {
+      "id": "tho_02",
+      "name": "Khai Son Luc Si",
+      "element": "tho",
+      "role": "Bua ta khong lo, choang muc tieu",
+      "rarity": "SR",
+      "speed": 88,
+      "counters": "thuy",
+      "summon": "cuvien",
+      "tiers": {
+        "t1": {
+          "realm": "Luyen Khi",
+          "sprite": "assets/processed/char_tho_02_t1.png",
+          "available": false,
+          "hp": 1240,
+          "atk": 150,
+          "def": 92
+        },
+        "t2": {
+          "realm": "Kim Dan",
+          "sprite": "assets/processed/char_tho_02_t2.png",
+          "available": false,
+          "hp": 3224,
+          "atk": 390,
+          "def": 239
+        },
+        "t3": {
+          "realm": "Hoa Than",
+          "sprite": "assets/processed/char_tho_02_t3.png",
+          "available": false,
+          "hp": 8928,
+          "atk": 1080,
+          "def": 662
+        }
+      },
+      "skill_pose": {
+        "sprite": "assets/processed/char_tho_02_skill.png",
+        "available": false
+      }
+    },
+    {
+      "id": "tho_03",
+      "name": "Hau Tho Nuong Nuong",
+      "element": "tho",
+      "role": "An ngoc tran son, phu khien toan doi",
+      "rarity": "SR",
+      "speed": 94,
+      "counters": "thuy",
+      "summon": "cuvien",
+      "tiers": {
+        "t1": {
+          "realm": "Luyen Khi",
+          "sprite": "assets/processed/char_tho_03_t1.png",
+          "available": false,
+          "hp": 1180,
+          "atk": 118,
+          "def": 100
+        },
+        "t2": {
+          "realm": "Kim Dan",
+          "sprite": "assets/processed/char_tho_03_t2.png",
+          "available": false,
+          "hp": 3068,
+          "atk": 306,
+          "def": 260
+        },
+        "t3": {
+          "realm": "Hoa Than",
+          "sprite": "assets/processed/char_tho_03_t3.png",
+          "available": false,
+          "hp": 8496,
+          "atk": 849,
+          "def": 720
+        }
+      },
+      "skill_pose": {
+        "sprite": "assets/processed/char_tho_03_skill.png",
+        "available": false
+      }
+    },
+    {
+      "id": "tho_04",
+      "name": "Thiet Giap Hanh Gia",
+      "element": "tho",
+      "role": "Giap da co dai, phan sat thuong",
+      "rarity": "SR",
+      "speed": 78,
+      "counters": "thuy",
+      "summon": "cuvien",
+      "tiers": {
+        "t1": {
+          "realm": "Luyen Khi",
+          "sprite": "assets/processed/char_tho_04_t1.png",
+          "available": false,
+          "hp": 1420,
+          "atk": 132,
+          "def": 116
+        },
+        "t2": {
+          "realm": "Kim Dan",
+          "sprite": "assets/processed/char_tho_04_t2.png",
+          "available": false,
+          "hp": 3692,
+          "atk": 343,
+          "def": 301
+        },
+        "t3": {
+          "realm": "Hoa Than",
+          "sprite": "assets/processed/char_tho_04_t3.png",
+          "available": false,
+          "hp": 10224,
+          "atk": 950,
+          "def": 835
+        }
+      },
+      "skill_pose": {
+        "sprite": "assets/processed/char_tho_04_skill.png",
+        "available": false
+      }
+    }
+  ],
+  "summons": [
+    {
+      "id": "bachho",
+      "name": "Bach Ho Kim Giap",
+      "element": "kim",
+      "desc": "Lao ngang xuyen doi hinh, xe giap 8s",
+      "sprite": "assets/processed/summon_bachho.png",
+      "available": true
+    },
+    {
+      "id": "thanhlong",
+      "name": "Thanh Long Moc Linh",
+      "element": "moc",
+      "desc": "Mua linh khi, hoi HP toan doi 10s",
+      "sprite": "assets/processed/summon_thanhlong.png",
+      "available": true
+    },
+    {
+      "id": "huyenvu",
+      "name": "Huyen Vu Bang Quy",
+      "element": "thuy",
+      "desc": "Song bang, dong bang toan bo dich 2.5s",
+      "sprite": "assets/processed/summon_huyenvu.png",
+      "available": false
+    },
+    {
+      "id": "chutuoc",
+      "name": "Chu Tuoc Liet Diem",
+      "element": "hoa",
+      "desc": "Bien lua AoE toan san + thieu dot 6s",
+      "sprite": "assets/processed/summon_chutuoc.png",
+      "available": false
+    },
+    {
+      "id": "cuvien",
+      "name": "Son Than Cu Vien",
+      "element": "tho",
+      "desc": "Dam dat chan dong, phu khien + khieu khich",
+      "sprite": "assets/processed/summon_cuvien.png",
+      "available": false
+    }
+  ],
+  "vfx": [
+    {
+      "id": "vfx_kim_01",
+      "element": "kim",
+      "sprite": "assets/processed/vfx_kim_01.png",
+      "available": false
+    },
+    {
+      "id": "vfx_moc_01",
+      "element": "moc",
+      "sprite": "assets/processed/vfx_moc_01.png",
+      "available": false
+    },
+    {
+      "id": "vfx_thuy_01",
+      "element": "thuy",
+      "sprite": "assets/processed/vfx_thuy_01.png",
+      "available": false
+    },
+    {
+      "id": "vfx_hoa_01",
+      "element": "hoa",
+      "sprite": "assets/processed/vfx_hoa_01.png",
+      "available": false
+    },
+    {
+      "id": "vfx_tho_01",
+      "element": "tho",
+      "sprite": "assets/processed/vfx_tho_01.png",
+      "available": false
+    }
+  ],
+  "minions": [
+    {
+      "id": "minion_01",
+      "sprite": "assets/processed/minion_01.png",
+      "available": false
+    },
+    {
+      "id": "minion_02",
+      "sprite": "assets/processed/minion_02.png",
+      "available": false
+    },
+    {
+      "id": "minion_03",
+      "sprite": "assets/processed/minion_03.png",
+      "available": false
+    },
+    {
+      "id": "minion_04",
+      "sprite": "assets/processed/minion_04.png",
+      "available": false
+    }
+  ],
+  "backgrounds": [
+    {
+      "id": "bg_01_tienson",
+      "name": "Dinh Con Lon Tien Son",
+      "weather": "spirit",
+      "tint": "#F6C98A",
+      "sprite": "assets/backgrounds/bg_01_tienson.png",
+      "available": false
+    },
+    {
+      "id": "bg_02_rungtruc",
+      "name": "Tu Truc Lam",
+      "weather": "leaf",
+      "tint": "#9BD4A0",
+      "sprite": "assets/backgrounds/bg_02_rungtruc.png",
+      "available": false
+    },
+    {
+      "id": "bg_03_hoalong",
+      "name": "Hoa Long Dung Nham",
+      "weather": "ember",
+      "tint": "#E8683A",
+      "sprite": "assets/backgrounds/bg_03_hoalong.png",
+      "available": false
+    },
+    {
+      "id": "bg_04_bangcung",
+      "name": "Huyen Bang Than Cung",
+      "weather": "snow",
+      "tint": "#BFE8FF",
+      "sprite": "assets/backgrounds/bg_04_bangcung.png",
+      "available": false
+    },
+    {
+      "id": "bg_05_cophaptran",
+      "name": "Co Chien Truong Kiem Trung",
+      "weather": "dust",
+      "tint": "#C8BFA8",
+      "sprite": "assets/backgrounds/bg_05_cophaptran.png",
+      "available": false
+    },
+    {
+      "id": "bg_06_thientrieu",
+      "name": "Lang Tieu Thien Dien",
+      "weather": "feather",
+      "tint": "#FFE9A8",
+      "sprite": "assets/backgrounds/bg_06_thientrieu.png",
+      "available": false
+    }
+  ]
+}

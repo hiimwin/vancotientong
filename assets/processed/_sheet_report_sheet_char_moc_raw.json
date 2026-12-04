@@ -1,0 +1,74 @@
+{
+  "source": "assets/raw/sheet_char_moc_raw.png",
+  "parts": [
+    {
+      "name": "char_moc_t1",
+      "file": "char_moc_t1.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "source_box": [
+        154,
+        167,
+        352,
+        650
+      ],
+      "placed_box": [
+        164,
+        32,
+        184,
+        450
+      ],
+      "opaque_px": 50431,
+      "semi_px": 2523,
+      "coverage_pct": 20.2
+    },
+    {
+      "name": "char_moc_t2",
+      "file": "char_moc_t2.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "source_box": [
+        561,
+        161,
+        888,
+        650
+      ],
+      "placed_box": [
+        105,
+        32,
+        301,
+        450
+      ],
+      "opaque_px": 74932,
+      "semi_px": 3461,
+      "coverage_pct": 29.9
+    },
+    {
+      "name": "char_moc_t3",
+      "file": "char_moc_t3.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "source_box": [
+        914,
+        103,
+        1330,
+        650
+      ],
+      "placed_box": [
+        85,
+        32,
+        342,
+        450
+      ],
+      "opaque_px": 92112,
+      "semi_px": 5951,
+      "coverage_pct": 37.41
+    }
+  ]
+}

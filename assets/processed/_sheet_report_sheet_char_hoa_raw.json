@@ -1,0 +1,74 @@
+{
+  "source": "assets/raw/sheet_char_hoa_raw.png",
+  "parts": [
+    {
+      "name": "char_hoa_01_t1",
+      "file": "char_hoa_01_t1.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "source_box": [
+        66,
+        165,
+        430,
+        651
+      ],
+      "placed_box": [
+        87,
+        32,
+        337,
+        450
+      ],
+      "opaque_px": 53326,
+      "semi_px": 3347,
+      "coverage_pct": 21.62
+    },
+    {
+      "name": "char_hoa_01_t2",
+      "file": "char_hoa_01_t2.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "source_box": [
+        459,
+        107,
+        902,
+        650
+      ],
+      "placed_box": [
+        72,
+        32,
+        367,
+        450
+      ],
+      "opaque_px": 81433,
+      "semi_px": 5904,
+      "coverage_pct": 33.32
+    },
+    {
+      "name": "char_hoa_01_t3",
+      "file": "char_hoa_01_t3.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "source_box": [
+        906,
+        68,
+        1349,
+        650
+      ],
+      "placed_box": [
+        84,
+        32,
+        343,
+        450
+      ],
+      "opaque_px": 93247,
+      "semi_px": 5951,
+      "coverage_pct": 37.84
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Vạn Cổ Tiên Tông — Ngũ Hành Phong Thần</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div id="app">
+  <canvas id="stage"></canvas>
+
+  <!-- Thanh trên: chọn map + trạng thái wave -->
+  <div id="topbar">
+    <span class="tag" id="waveLabel">Wave 1</span>
+    <span class="tag" id="mapLabel">Map 1</span>
+    <div class="maps" id="mapBtns"></div>
+    <button class="btn ghost" id="btnFormation">Đội hình</button>
+  </div>
+
+  <!-- Tài nguyên rơi từ ải -->
+  <div id="resbar">
+    <span class="res lt"><i></i>Linh Thạch <b id="rLT">0</b></span>
+    <span class="res dd"><i></i>Đan Dược <b id="rDD">0</b></span>
+    <span class="res fr"><i></i>Mảnh <b id="rFR">0</b></span>
+  </div>
+  <div id="lootToast"></div>
+
+  <!-- Thẻ tướng dưới màn hình -->
+  <div id="cards"></div>
+
+  <!-- Màn chọn đội hình -->
+  <div id="formation" class="overlay hidden">
+    <div class="panel">
+      <header>
+        <h2>Chiêu mộ &amp; Đội hình</h2>
+        <p>Chọn đúng <b>5</b> nhân vật trong <b>20</b>. Khắc chế: Kim → Mộc → Thổ → Thủy → Hỏa → Kim (+25% sát thương).</p>
+      </header>
+      <div id="roster"></div>
+      <footer>
+        <span id="pickCount">Đã chọn 0/5</span>
+        <button class="btn primary" id="btnStart" disabled>Xuất trận</button>
+      </footer>
+    </div>
+  </div>
+
+  <div id="banner"></div>
+
+  <!-- Man hinh khoi dong -->
+  <div id="start" class="overlay">
+    <div class="startbox">
+      <h1>VẠN CỔ TIÊN TÔNG</h1>
+      <p class="sub">Ngũ Hành Phong Thần — Idle RPG</p>
+      <p class="save" id="saveInfo"></p>
+      <div class="startbtns">
+        <button class="btn primary" id="btnPlay">Vào Trận</button>
+        <button class="btn" id="btnPickHero">Chọn Đội Hình</button>
+        <button class="btn ghost2 hidden" id="btnWipe">Xoá tiến trình</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="loading">Đang tải tài nguyên…</div>
+</div>
+
+<script src="vendor/pixi.min.js"></script>
+<script src="progression.js"></script>
+<script src="panel.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

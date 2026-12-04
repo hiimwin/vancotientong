@@ -1,0 +1,350 @@
+#!/usr/bin/env python
+# -*- coding: utf-8 -*-
+"""
+01_remove_bg.py — Tach nen + lam sach alpha cho asset game 2.5D Tu Tien.
+
+Hai che do:
+  * sprite (mac dinh) : nen trang #FFFFFF  -> nhan vat / than thu / quai
+  * vfx               : nen den   #000000  -> hieu ung, xuat alpha theo do sang (additive)
+
+Ky thuat (che do sprite):
+  1. Flood-fill tu 4 mep anh  -> chi xoa vung nen NOI LIEN voi bien.
+     Giu nguyen moi mang trang NAM BEN TRONG nhan vat (long Bach Ho, ao trang, rang).
+  2. Vun rac: lap lo nho ben trong, xoa dom nhieu JPEG ben ngoai.
+  3. Alpha matte: trong dai chuyen tiep ~2px quanh bien, alpha = do "khong-phai-nen"
+     -> giu rang cua muot, khong bi rang cua cung.
+  4. De-fringe: moi pixel ban trong suot duoc gan mau cua pixel DUC gan nhat
+     (distance transform + nearest label) -> triet tieu hoan toan halo trang/den.
+
+Cach dung:
+  python tools/01_remove_bg.py --all
+  python tools/01_remove_bg.py --in assets/raw/x.jpg --out assets/cleaned/x_clean.png
+  python tools/01_remove_bg.py --all --mode vfx
+  python tools/01_remove_bg.py --in a.jpg --out b.png --engine rembg    # du phong
+"""
+
+import argparse
+import json
+import os
+import sys
+
+import cv2
+import numpy as np
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+RAW_DIR = os.path.join(ROOT, "assets", "raw")
+CLEAN_DIR = os.path.join(ROOT, "assets", "processed")   # dau ra mac dinh
+
+
+# ----------------------------------------------------------------------------
+# Tien ich
+# ----------------------------------------------------------------------------
+def imread_unicode(path):
+    """cv2.imread khong doc duoc duong dan Unicode tren Windows -> doc qua numpy."""
+    data = np.fromfile(path, dtype=np.uint8)
+    if data.size == 0:
+        raise IOError("Khong doc duoc file: %s" % path)
+    img = cv2.imdecode(data, cv2.IMREAD_COLOR)
+    if img is None:
+        raise IOError("Khong decode duoc anh: %s" % path)
+    return img
+
+
+def imwrite_unicode(path, img):
+    ext = os.path.splitext(path)[1]
+    ok, buf = cv2.imencode(ext, img)
+    if not ok:
+        raise IOError("Khong encode duoc anh: %s" % path)
+    buf.tofile(path)
+
+
+def largest_components(mask, min_area_ratio=0.0008):
+    """Giu lai cac vung lien thong du lon trong mask nhi phan (uint8 0/255)."""
+    n, labels, stats, _ = cv2.connectedComponentsWithStats(mask, connectivity=8)
+    total = mask.shape[0] * mask.shape[1]
+    out = np.zeros_like(mask)
+    for i in range(1, n):
+        if stats[i, cv2.CC_STAT_AREA] >= total * min_area_ratio:
+            out[labels == i] = 255
+    return out
+
+
+def mark_enclosed_bg(bgr, fg, tol_tight=10, min_area_ratio=0.00035, max_std=6.0):
+    """Xoa cac vung NEN BI BAO KIN (vd: khoang trong ben trong vong day lua, quai ao).
+
+    Flood-fill chi voi toi vung nen noi lien voi mep anh, nen nhung khoang trong
+    bi bao kin van con lai. Phan biet chung voi mang trang CUA nhan vat bang 2 dieu kien:
+      * rat sat trang tuyet doi (>= 255 - tol_tight) : nen JPEG do ~254.7
+      * do lech chuan mau cuc thap (<= max_std)      : long trang co van/net nen std cao
+    Do do long Bach Ho (mean <= 240, std >= 15) khong bao gio bi xoa nham.
+    """
+    white = np.all(bgr >= (255 - tol_tight), axis=2).astype(np.uint8) * 255
+    cand = cv2.bitwise_and(white, fg)
+    n, labels, stats, _ = cv2.connectedComponentsWithStats(cand, connectivity=8)
+    total = bgr.shape[0] * bgr.shape[1]
+    gray = cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY).astype(np.float32)
+    k5 = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5, 5))
+
+    out = fg.copy()
+    removed = 0
+    for i in range(1, n):
+        if stats[i, cv2.CC_STAT_AREA] < total * min_area_ratio:
+            continue                                  # dom nho: giu lai (rang, mat, highlight)
+        comp = labels == i
+        if gray[comp].std() > max_std:
+            continue                                  # co van -> la mang trang cua nhan vat
+
+        # Vung nen that su bi bao kin thi duoc VIEN DEN bao quanh.
+        # Mang trang highlight tren than thi duoc mau sang bao quanh -> loai.
+        comp_u8 = comp.astype(np.uint8) * 255
+        ring = cv2.subtract(cv2.dilate(comp_u8, k5, iterations=2), comp_u8) > 0
+        if ring.sum() == 0 or gray[ring].mean() > 140:
+            continue
+        out[comp] = 0
+        removed += 1
+    return out, removed
+
+
+def fill_internal_holes(fg):
+    """Lap cac lo thung nam HOAN TOAN ben trong foreground (vd: khe ho JPEG)."""
+    h, w = fg.shape
+    inv = cv2.bitwise_not(fg)
+    ff = inv.copy()
+    m = np.zeros((h + 2, w + 2), np.uint8)
+    cv2.floodFill(ff, m, (0, 0), 0)          # xoa vung nen noi voi bien
+    holes = ff                                # con lai = lo ben trong
+    return cv2.bitwise_or(fg, holes)
+
+
+# ----------------------------------------------------------------------------
+# Che do SPRITE: nen trang
+# ----------------------------------------------------------------------------
+def build_bg_mask_white(bgr, tol=26):
+    """Flood-fill tu 4 mep -> mask nen (255 = nen)."""
+    h, w = bgr.shape[:2]
+    work = bgr.copy()
+    ffmask = np.zeros((h + 2, w + 2), np.uint8)
+    # FIXED_RANGE: so mau voi PIXEL MAM (mau nen), khong so voi pixel ke ben.
+    # Thieu co nay, flood-fill se bo dan qua vien rang cua va an ca than nhan vat.
+    flags = (4 | cv2.FLOODFILL_MASK_ONLY | cv2.FLOODFILL_FIXED_RANGE | (255 << 8))
+    lo = (tol,) * 3
+    up = (tol,) * 3
+
+    seeds = []
+    step = max(1, min(h, w) // 64)
+    for x in range(0, w, step):
+        seeds += [(x, 0), (x, h - 1)]
+    for y in range(0, h, step):
+        seeds += [(0, y), (w - 1, y)]
+
+    for (x, y) in seeds:
+        # chi gieo mam tai pixel thuc su sang (la nen), tranh gieo vao nhan vat cham mep
+        if bgr[y, x].min() < 200:
+            continue
+        if ffmask[y + 1, x + 1]:
+            continue
+        cv2.floodFill(work, ffmask, (x, y), 0, lo, up, flags)
+
+    return ffmask[1:-1, 1:-1]
+
+
+def alpha_from_white(bgr):
+    """Uoc luong do 'khong-phai-trang' cua tung pixel, dung cho dai bien."""
+    f = bgr.astype(np.float32)
+    # kenh toi nhat quyet dinh: den -> 1.0, trang -> 0.0, mau bao hoa -> cao
+    a = (255.0 - f.min(axis=2)) / 255.0
+    return np.clip(a * 1.35, 0.0, 1.0)
+
+
+def process_sprite(bgr, tol=26, feather=1.2):
+    bg = build_bg_mask_white(bgr, tol=tol)
+    fg = cv2.bitwise_not(bg)
+
+    k3 = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (3, 3))
+    fg = cv2.morphologyEx(fg, cv2.MORPH_OPEN, k3, iterations=1)   # xoa dom nhieu
+    fg = largest_components(fg, 0.0008)
+    fg = fill_internal_holes(fg)
+    fg = cv2.morphologyEx(fg, cv2.MORPH_CLOSE, k3, iterations=1)
+    fg, n_enclosed = mark_enclosed_bg(bgr, fg)
+    if n_enclosed:
+        print("       (xoa %d vung nen bi bao kin)" % n_enclosed)
+
+    # --- alpha matte ---
+    core = cv2.erode(fg, k3, iterations=1).astype(np.float32) / 255.0
+    outer = cv2.dilate(fg, k3, iterations=1).astype(np.float32) / 255.0
+    band = np.clip(outer - core, 0.0, 1.0)
+
+    soft = cv2.GaussianBlur(fg.astype(np.float32) / 255.0, (0, 0), feather)
+    est = alpha_from_white(bgr)
+
+    alpha = core + band * np.minimum(soft, est)
+    alpha = np.clip(alpha, 0.0, 1.0)
+    alpha[outer < 0.5] = 0.0
+    return alpha
+
+
+# ----------------------------------------------------------------------------
+# Che do VFX: nen den, alpha theo do sang
+# ----------------------------------------------------------------------------
+def process_vfx(bgr, gamma=0.85, floor=6):
+    f = bgr.astype(np.float32)
+    lum = f.max(axis=2)                       # diem sang nhat = cuong do phat sang
+    lum = np.where(lum <= floor, 0.0, lum)    # cat nhieu JPEG vung den
+    alpha = np.clip((lum / 255.0) ** gamma, 0.0, 1.0)
+    return alpha
+
+
+# ----------------------------------------------------------------------------
+# De-fringe: thay mau pixel ban trong suot bang mau pixel duc gan nhat
+# ----------------------------------------------------------------------------
+def defringe(bgr, alpha, opaque_thr=0.92):
+    opaque = (alpha >= opaque_thr).astype(np.uint8)
+    if opaque.sum() == 0:
+        return bgr
+    # distanceTransform tim nhan (label) cua pixel ZERO gan nhat -> dao mask
+    inv = (1 - opaque).astype(np.uint8)
+    _, labels = cv2.distanceTransformWithLabels(
+        inv, cv2.DIST_L2, 5, labelType=cv2.DIST_LABEL_PIXEL
+    )
+    # xay bang tra: label -> toa do pixel duc
+    ys, xs = np.nonzero(opaque)
+    lab_at_opaque = labels[ys, xs]
+    lut = np.zeros((labels.max() + 1, 2), np.int32)
+    lut[lab_at_opaque, 0] = ys
+    lut[lab_at_opaque, 1] = xs
+
+    ny = lut[labels, 0]
+    nx = lut[labels, 1]
+    nearest = bgr[ny, nx]
+
+    blend = np.clip((alpha - 0.0) / opaque_thr, 0.0, 1.0)[..., None]
+    out = nearest.astype(np.float32) * (1.0 - blend) + bgr.astype(np.float32) * blend
+    out[opaque == 1] = bgr[opaque == 1]
+    return np.clip(out, 0, 255).astype(np.uint8)
+
+
+# ----------------------------------------------------------------------------
+# rembg du phong
+# ----------------------------------------------------------------------------
+def process_rembg(path):
+    try:
+        from rembg import remove
+    except ImportError:
+        sys.exit(
+            "[LOI] Chua cai rembg. Chay:  python -m pip install rembg onnxruntime\n"
+            "      (hoac bo co --engine rembg de dung bo tach nen mac dinh)"
+        )
+    from PIL import Image
+    import io
+
+    with open(path, "rb") as fh:
+        out = remove(fh.read())
+    im = Image.open(io.BytesIO(out)).convert("RGBA")
+    arr = np.array(im)
+    bgr = cv2.cvtColor(arr[..., :3], cv2.COLOR_RGB2BGR)
+    return bgr, arr[..., 3].astype(np.float32) / 255.0
+
+
+# ----------------------------------------------------------------------------
+def crop_to_alpha(bgr, alpha, pad=8):
+    ys, xs = np.nonzero(alpha > 0.02)
+    if len(ys) == 0:
+        return bgr, alpha, (0, 0, bgr.shape[1], bgr.shape[0])
+    y0 = max(0, ys.min() - pad)
+    y1 = min(bgr.shape[0], ys.max() + 1 + pad)
+    x0 = max(0, xs.min() - pad)
+    x1 = min(bgr.shape[1], xs.max() + 1 + pad)
+    return bgr[y0:y1, x0:x1], alpha[y0:y1, x0:x1], (int(x0), int(y0), int(x1), int(y1))
+
+
+def run_one(src, dst, mode, engine, tol, crop, report):
+    name = os.path.basename(src)
+    if engine == "rembg":
+        bgr, alpha = process_rembg(src)
+    else:
+        bgr = imread_unicode(src)
+        alpha = process_vfx(bgr) if mode == "vfx" else process_sprite(bgr, tol=tol)
+
+    bgr = defringe(bgr, alpha)
+    box = None
+    if crop:
+        bgr, alpha, box = crop_to_alpha(bgr, alpha)
+
+    rgba = np.dstack([bgr, (alpha * 255.0 + 0.5).astype(np.uint8)])
+    os.makedirs(os.path.dirname(dst), exist_ok=True)
+    imwrite_unicode(dst, rgba)
+
+    a = rgba[..., 3]
+    stat = {
+        "src": os.path.relpath(src, ROOT).replace("\\", "/"),
+        "out": os.path.relpath(dst, ROOT).replace("\\", "/"),
+        "mode": mode,
+        "size": [int(rgba.shape[1]), int(rgba.shape[0])],
+        "crop_box_in_source": box,
+        "opaque_px": int((a >= 235).sum()),
+        "semi_px": int(((a > 20) & (a < 235)).sum()),
+        "transparent_px": int((a <= 20).sum()),
+        "coverage_pct": round(float((a > 20).mean()) * 100.0, 2),
+    }
+    report.append(stat)
+    print("  [OK] %-42s -> %-44s  %dx%d  phu %.1f%%  bien mem %d px"
+          % (name, os.path.basename(dst), stat["size"][0], stat["size"][1],
+             stat["coverage_pct"], stat["semi_px"]))
+    return stat
+
+
+def main():
+    ap = argparse.ArgumentParser(description="Tach nen asset game (trang/den) + de-fringe")
+    ap.add_argument("--in", dest="src", help="file anh vao")
+    ap.add_argument("--out", dest="dst", help="file PNG ra")
+    ap.add_argument("--all", action="store_true", help="xu ly toan bo assets/raw/")
+    ap.add_argument("--mode", choices=["sprite", "vfx"], default=None,
+                    help="mac dinh: tu doan theo tien to ten file (vfx_* -> vfx)")
+    ap.add_argument("--engine", choices=["floodfill", "rembg"], default="floodfill")
+    ap.add_argument("--tol", type=int, default=26, help="dung sai mau nen (mac dinh 26)")
+    ap.add_argument("--no-crop", action="store_true", help="khong cat sat vien")
+    ap.add_argument("--out-dir", default=CLEAN_DIR,
+                    help="thu muc dau ra (mac dinh assets/processed/)")
+    ap.add_argument("--only", default=None,
+                    help="chi xu ly file co ten chua chuoi nay")
+    args = ap.parse_args()
+
+    out_dir = args.out_dir
+    crop = not args.no_crop
+    report = []
+
+    def mode_for(path):
+        if args.mode:
+            return args.mode
+        return "vfx" if os.path.basename(path).startswith("vfx_") else "sprite"
+
+    if args.all:
+        files = sorted(
+            os.path.join(RAW_DIR, f) for f in os.listdir(RAW_DIR)
+            if f.lower().endswith((".jpg", ".jpeg", ".png", ".webp"))
+        )
+        if args.only:
+            files = [f for f in files if args.only in os.path.basename(f)]
+        if not files:
+            sys.exit("[LOI] Khong co anh nao trong assets/raw/ khop dieu kien.\n"
+                     "      Xem docs/WHISK_BRIEF.md de tao 2 anh mau roi luu vao assets/raw/.")
+        print("Dang xu ly %d anh trong assets/raw/ ..." % len(files))
+        for f in files:
+            stem = os.path.splitext(os.path.basename(f))[0]
+            stem = stem[:-4] if stem.endswith("_raw") else stem
+            run_one(f, os.path.join(out_dir, stem + "_clean.png"),
+                    mode_for(f), args.engine, args.tol, crop, report)
+    else:
+        if not args.src or not args.dst:
+            sys.exit("[LOI] Can --in va --out, hoac dung --all")
+        run_one(args.src, args.dst, mode_for(args.src), args.engine, args.tol, crop, report)
+
+    os.makedirs(out_dir, exist_ok=True)
+    rp = os.path.join(out_dir, "_bg_removal_report.json")
+    with open(rp, "w", encoding="utf-8") as fh:
+        json.dump(report, fh, indent=2, ensure_ascii=False)
+    print("\nBao cao: %s" % os.path.relpath(rp, ROOT))
+
+
+if __name__ == "__main__":
+    main()

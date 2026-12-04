@@ -1,0 +1,76 @@
+{
+  "_doc": "Vung cat lop cho tung nhan vat. Toa do theo PIXEL tren anh cleaned co kich thuoc ref_size; script tu scale neu anh thuc te khac. Thu tu trong 'parts' LA THU TU UU TIEN: pixel da thuoc bo phan truoc thi khong gan lai cho bo phan sau. Bo phan cuoi cung co 'fallback': true se nhan toan bo pixel con lai.",
+
+  "char_kim_kiemtu_t1_luyenkhi": {
+    "ref_size": [489, 703],
+    "joint_pad": 18,
+    "joints": {
+      "neck":       [205, 356],
+      "shoulder_l": [140, 392],
+      "shoulder_r": [272, 396],
+      "hip_l":      [148, 578],
+      "hip_r":      [248, 574],
+      "hip_root":   [200, 562]
+    },
+    "parts": [
+      {
+        "name": "head",
+        "pivot": "neck",
+        "z": 40,
+        "polygon": [
+          [28, 0], [386, 0], [386, 330], [344, 364], [300, 362],
+          [268, 372], [252, 382], [158, 382], [146, 358],
+          [112, 354], [60, 318], [24, 240]
+        ],
+        "extend_to": ["neck"]
+      },
+      {
+        "name": "arm_right_weapon",
+        "pivot": "shoulder_r",
+        "z": 50,
+        "polygon": [
+          [256, 378], [306, 376], [340, 436], [474, 322], [486, 336],
+          [486, 352], [366, 494], [346, 520], [296, 532], [252, 474]
+        ],
+        "extend_to": ["shoulder_r"]
+      },
+      {
+        "name": "arm_left",
+        "pivot": "shoulder_l",
+        "z": 10,
+        "_note": "Tay trai = 2 hinh roi: (A) tay ao + ban tay + chuoi kiem, (B) luoi kiem cheo xuong phai.",
+        "polygons": [
+          [[98, 362], [180, 368], [184, 428], [146, 458], [116, 492],
+           [80, 528], [34, 552], [6, 534], [6, 474], [50, 448], [78, 404]],
+          [[96, 512], [122, 502], [258, 616], [252, 640], [226, 640], [86, 540]]
+        ],
+        "extend_to": ["shoulder_l"]
+      },
+      {
+        "name": "leg_left",
+        "pivot": "hip_l",
+        "z": 15,
+        "polygon": [
+          [96, 594], [180, 594], [178, 644], [166, 700], [46, 700], [50, 638]
+        ],
+        "extend_to": ["hip_l"]
+      },
+      {
+        "name": "leg_right",
+        "pivot": "hip_r",
+        "z": 20,
+        "polygon": [
+          [204, 602], [304, 602], [310, 640], [336, 700], [198, 700], [196, 638]
+        ],
+        "extend_to": ["hip_r"]
+      },
+      {
+        "name": "torso",
+        "pivot": "hip_root",
+        "z": 30,
+        "fallback": true,
+        "extend_to": ["neck", "shoulder_l", "shoulder_r", "hip_l", "hip_r"]
+      }
+    ]
+  }
+}
