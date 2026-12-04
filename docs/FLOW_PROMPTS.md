@@ -225,3 +225,52 @@ Prototype sẽ tự thay nền vẽ bằng code bằng ảnh thật.
 2. Các nhân vật **dính nhau** hoặc hiệu ứng nối liền nhau → script báo thiếu cụm. Thêm `--extra=--force` để cắt cưỡng bức, hoặc tạo lại.
 3. Thiếu nhân vật (ra 2 thay vì 3), có chữ, watermark lớn, khung viền.
 4. Bản đồ: có nhân vật đứng giữa (do quên gỡ style reference) → tạo lại.
+
+---
+
+## I. BỘ 4 KHUNG HÀNH ĐỘNG (`idle` · `windup` · `strike` · `hurt`)
+
+> Làm **1 lệnh cho mỗi nhân vật chủ lực** (5 lệnh). Giữ style reference như mục A.
+> Thay `<MÔ TẢ NHÂN VẬT>` bằng mô tả tương ứng trong `docs/CHARACTER_ROSTER.md`.
+
+```
+Use the attached image ONLY as an art style reference. 2D game character action frame sheet, THE SAME ONE CHARACTER drawn 4 times side-by-side in a horizontal row with VERY wide empty space between each pose, identical costume colors and identical proportions in all 4 drawings. SD chibi style, bold uniform black outlines, simple 2-tone cel shading. The character is <MÔ TẢ NHÂN VẬT>.
+Pose 1 (idle): standing battle-ready stance, head slightly tilted, weapon held at hip level.
+Pose 2 (windup): leaning back, weapon raised high overhead, gathering energy, knees bent.
+Pose 3 (strike): lunging far forward, weapon swung hard across in a big horizontal slash, aggressive shouting face.
+Pose 4 (hurt): knocked backward, body arched back, eyes squeezed shut, arms flailing.
+All four facing three-quarter right, full body from head to toe, clearly separated, no motion lines, no effects, isolated on a pure solid white background #FFFFFF, no ground shadow, no text.
+```
+
+```powershell
+python D:\VibeGame\2DAutoBattle\tools\grab.py --sheet sheet_act_kim_01 --expect 4 --canvas 512 ^
+  --names char_kim_01_idle,char_kim_01_windup,char_kim_01_strike,char_kim_01_hurt --extra=--force
+```
+
+## J. ICON PHÁP BẢO (6 loại × 3 bậc = 3 lệnh, mỗi lệnh 6 icon)
+
+```
+2D mobile game item icon sheet, 6 separate fantasy item icons side-by-side in a horizontal row with VERY wide empty space between them. Chibi game-icon style, bold uniform black outlines, simple 2-tone cel shading, vibrant colors, each icon is a single object centered. The items are: a sword, a taoist robe, a storage ring, a medicine gourd, a jade protection pendant, a pair of cloud-stepping boots. All items are <BẬC>. Clearly separated, isolated on a pure solid white background #FFFFFF, no ground shadow, no text.
+```
+
+`<BẬC>`: `plain rough iron and cloth, common grade` → `phamphm` · `ornate glowing jade and silver, rare grade` → `linhbao` · `radiant gold with divine aura, legendary grade` → `tienkhi`
+
+```powershell
+python D:\VibeGame\2DAutoBattle\tools\grab.py --sheet sheet_equip_phamphm --expect 6 --canvas 256 ^
+  --names equip_vukhi_1,equip_giap_1,equip_nhan_1,equip_holo_1,equip_ngocboi_1,equip_hai_1 --extra=--force
+```
+
+## K. ICON KỸ NĂNG (10 icon — 2 lệnh × 5)
+
+```
+2D mobile game skill icon sheet, 5 separate magic skill icons side-by-side in a horizontal row with VERY wide empty space between them. Chibi game-icon style, bold uniform black outlines, simple 2-tone cel shading, bright saturated colors, each icon is a single symbol centered. The icons are: a silver crescent sword-light slash, a red fire dragon head, a blue ice wave with crystals, a green thorned vine coil, a brown stone seal with cracks. Clearly separated, isolated on a pure solid white background #FFFFFF, no ground shadow, no text.
+```
+
+Lệnh 2 đổi 5 biểu tượng thành: `a golden healing ring with leaves, a purple lightning bolt, a white talisman paper with glowing runes, an orange flame wheel, a cyan water whirlpool`.
+
+```powershell
+python D:\VibeGame\2DAutoBattle\tools\grab.py --sheet sheet_skillicon_a --expect 5 --canvas 256 ^
+  --names skill_kim,skill_hoa,skill_thuy,skill_moc,skill_tho --extra=--force
+```
+
+> Icon lưu vào `assets/ui/` — cần sửa `tools/build_web.py` để chép thêm thư mục này khi dùng.
