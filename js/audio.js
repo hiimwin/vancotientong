@@ -18,7 +18,13 @@ export class SfxBus {
     }
     // Real WAVs mapped in manifest.audio.fileSlots.paths (primary playback)
     const paths = (manifestAudio.fileSlots && manifestAudio.fileSlots.paths) || {};
-    const uniqueUrls = [...new Set(Object.values(paths).filter(Boolean))];
+    const bust = (url) => {
+      if (!url || typeof url !== "string") return url;
+      if (/^https?:\/\//i.test(url)) return url;
+      const join = url.includes("?") ? "&" : "?";
+      return `${url}${join}v=20251210v2`;
+    };
+    const uniqueUrls = [...new Set(Object.values(paths).filter(Boolean).map(bust))];
     const decoded = new Map();
     await Promise.all(
       uniqueUrls.map(async (url) => {
@@ -39,7 +45,8 @@ export class SfxBus {
       })
     );
     for (const [id, url] of Object.entries(paths)) {
-      if (decoded.has(url)) this.fileBuffers.set(id, decoded.get(url));
+      const u = bust(url);
+      if (decoded.has(u)) this.fileBuffers.set(id, decoded.get(u));
     }
   }
 

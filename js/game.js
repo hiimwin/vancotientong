@@ -11,12 +11,22 @@ import {
 import { ArenaBackground } from "./background.js";
 import { TouchControls, mergeInput } from "./touchControls.js";
 
+/** Bump this when sprite/audio assets change so browsers skip stale CDN/browser cache. */
+const ASSET_CACHE_VER = "20251210v2";
+
 const ELEMENT_META = {
   fire_tier3: { name: "Hỏa Tu", color: "#ff6a2a", short: "Hỏa" },
   wood_t3: { name: "Mộc Linh", color: "#3ecf8e", short: "Mộc" },
   thunder_t3: { name: "Lôi Tôn", color: "#b46bff", short: "Lôi" },
   frost_talisman_t3: { name: "Băng Tiên", color: "#5ad6ff", short: "Băng" },
 };
+
+function withCacheBust(src) {
+  if (!src || typeof src !== "string") return src;
+  if (/^https?:\/\//i.test(src) || src.startsWith("data:")) return src;
+  const join = src.includes("?") ? "&" : "?";
+  return `${src}${join}v=${ASSET_CACHE_VER}`;
+}
 
 const canvas = document.getElementById("game");
 const ctx = canvas.getContext("2d", { alpha: false });
@@ -83,11 +93,12 @@ function toast(msg) {
 }
 
 async function loadImage(src) {
+  const url = withCacheBust(src);
   return new Promise((resolve, reject) => {
     const img = new Image();
     img.onload = () => resolve(img);
-    img.onerror = () => reject(new Error("fail " + src));
-    img.src = src;
+    img.onerror = () => reject(new Error("fail " + url));
+    img.src = url;
   });
 }
 
@@ -134,7 +145,7 @@ async function boot() {
   const ids = Object.keys(ELEMENT_META);
   const loaded = await Promise.all(
     ids.map(async (id) => {
-      const man = await fetch(`assets/${id}/manifest.json`).then((r) => r.json());
+      const man = await fetch(withCacheBust(`assets/${id}/manifest.json`)).then((r) => r.json());
       return [id, man];
     })
   );
