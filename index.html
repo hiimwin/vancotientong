@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>2DBattle — Đấu Trường Tu Tiên</title>
-  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/style.css?v=20251210v3" />
 </head>
 <body>
   <div id="app">
@@ -35,7 +35,7 @@
       <div class="topbar-group tools">
         <button type="button" id="btn-sfx" class="active">SFX</button>
         <button type="button" id="btn-cfg" aria-expanded="false" aria-controls="cfg-panel">Cấu hình</button>
-        <button type="button" id="btn-help" aria-expanded="false" aria-controls="panel">Phím</button>
+        <button type="button" id="btn-help" aria-expanded="false" aria-controls="panel">Hướng dẫn</button>
       </div>
     </header>
 
@@ -115,8 +115,10 @@
 
     <div id="panel" class="collapsed" hidden>
       <section class="card">
-        <h2>Điều khiển</h2>
-        <p><strong>P1:</strong> <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> · <kbd>J</kbd> ATK · <kbd>K</kbd> Skill1 · <kbd>U</kbd> Skill2 · <kbd>I</kbd> Skill3 · <kbd>L</kbd> đỡ · <kbd>Shift</kbd> né.</p>
+        <h2>Hướng dẫn nhanh</h2>
+        <p>Chọn nguyên tố → <strong>Vào trận</strong>. Giữ hướng (A/D hoặc joystick) rồi bấm skill để tướng <strong>xoay mặt đúng hướng</strong> và ra hoạt ảnh.</p>
+        <p><strong>Desktop P1:</strong> <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> di chuyển · <kbd>J</kbd> đánh thường · <kbd>K</kbd> Skill1 · <kbd>U</kbd> Skill2 · <kbd>I</kbd> Skill3 · <kbd>L</kbd> đỡ · <kbd>Shift</kbd> né.</p>
+        <p><strong>Mobile:</strong> joystick trái di chuyển · nút phải ATK / S1 / S2 / S3 · giữ stick hướng địch khi skill.</p>
         <p><strong>P2 / Pad:</strong> mũi tên + Numpad, hoặc gamepad.</p>
         <p id="pad-info" class="meta"></p>
       </section>
@@ -145,6 +147,6 @@
   </div>
 
   <div id="toast" class="toast"></div>
-  <script type="module" src="js/game.js"></script>
+  <script type="module" src="js/game.js?v=20251210v3"></script>
 </body>
 </html>

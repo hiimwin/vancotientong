@@ -189,12 +189,16 @@ export class WorldMapScene {
 
   _drawEntity(ctx, e, debug) {
     const meta = e.currentFrameMeta();
-    const size = typeof e.drawSize === "function" ? e.drawSize() : CHAR_DRAW_SIZE;
+    const dim =
+      typeof e.drawDim === "function"
+        ? e.drawDim()
+        : { w: CHAR_DRAW_SIZE, h: CHAR_DRAW_SIZE };
+    const size = Math.max(dim.w, dim.h);
     const foot = meta?.footAnchor || { x: 0.5, y: 0.92 };
     const imgKey = meta?.file;
     const img = imgKey ? e.images[imgKey] : null;
-    const shadowRx = Math.max(18, size * 0.22);
-    const shadowRy = Math.max(7, size * 0.08);
+    const shadowRx = Math.max(18, dim.w * 0.22);
+    const shadowRy = Math.max(7, dim.h * 0.08);
 
     // Shadow under foot anchor
     ctx.fillStyle = "#00000066";
@@ -203,14 +207,14 @@ export class WorldMapScene {
     ctx.fill();
 
     if (e.inBurst) {
-      const pulse = size * 0.2 + Math.sin(performance.now() / 120) * (size * 0.04);
-      const cy = e.y - size * 0.38;
-      const grd = ctx.createRadialGradient(e.x, cy, 4, e.x, cy + 6, pulse + size * 0.28);
+      const pulse = dim.w * 0.2 + Math.sin(performance.now() / 120) * (dim.w * 0.04);
+      const cy = e.y - dim.h * 0.38;
+      const grd = ctx.createRadialGradient(e.x, cy, 4, e.x, cy + 6, pulse + dim.w * 0.28);
       grd.addColorStop(0, "#ffb14a88");
       grd.addColorStop(1, "#ff6a2a00");
       ctx.fillStyle = grd;
       ctx.beginPath();
-      ctx.arc(e.x, cy, pulse + size * 0.28, 0, Math.PI * 2);
+      ctx.arc(e.x, cy, pulse + dim.w * 0.28, 0, Math.PI * 2);
       ctx.fill();
     }
 
@@ -221,16 +225,17 @@ export class WorldMapScene {
       ctx.translate(e.x, e.y + bobY);
       ctx.scale(e.facing < 0 ? -1 : 1, 1);
       ctx.imageSmoothingEnabled = false;
-      const ox = -foot.x * size;
-      const oy = -foot.y * size;
+      const ox = -foot.x * dim.w;
+      const oy = -foot.y * dim.h;
       const alpha = e.invuln > 0 ? 0.55 + Math.sin(performance.now() / 40) * 0.25 : 1;
       ctx.globalAlpha = Math.max(0.35, alpha);
-      ctx.drawImage(img, ox, oy, size, size);
+      // Keep aspect + normalize vs idle so skill sheets don't shrink the fighter
+      ctx.drawImage(img, ox, oy, dim.w, dim.h);
       ctx.restore();
     } else {
       ctx.fillStyle = e.color || "#f80";
       ctx.beginPath();
-      ctx.arc(e.x, e.y - size * 0.25 + bobY, size * 0.16, 0, Math.PI * 2);
+      ctx.arc(e.x, e.y - dim.h * 0.25 + bobY, size * 0.16, 0, Math.PI * 2);
       ctx.fill();
     }
 
@@ -260,9 +265,9 @@ export class WorldMapScene {
 
     // Nameplate above head (scaled)
     ctx.fillStyle = "#e8eefccc";
-    ctx.font = `${Math.max(11, Math.round(size * 0.04))}px monospace`;
+    ctx.font = `${Math.max(11, Math.round(dim.h * 0.04))}px monospace`;
     ctx.textAlign = "center";
-    ctx.fillText(e.name, e.x, e.y - size * 0.82 + bobY);
+    ctx.fillText(e.name, e.x, e.y - dim.h * 0.82 + bobY);
     ctx.textAlign = "left";
 
     if (debug.hurtbox) {

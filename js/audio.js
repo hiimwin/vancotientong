@@ -22,7 +22,7 @@ export class SfxBus {
       if (!url || typeof url !== "string") return url;
       if (/^https?:\/\//i.test(url)) return url;
       const join = url.includes("?") ? "&" : "?";
-      return `${url}${join}v=20251210v2`;
+      return `${url}${join}v=20251210v3`;
     };
     const uniqueUrls = [...new Set(Object.values(paths).filter(Boolean).map(bust))];
     const decoded = new Map();

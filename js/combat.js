@@ -128,11 +128,20 @@ export class CombatEntity {
     this.facing = axis > 0 ? 1 : -1;
   }
 
-  lockFacingAtActionStart(preferredAxis) {
-    if (preferredAxis != null && Math.abs(preferredAxis) >= 0.15) {
+  /**
+   * Face the direction player is pressing; if no axis, face nearest opponent.
+   * @param {number|null|undefined} preferredAxis MoveX at skill press
+   * @param {object} [world]
+   */
+  lockFacingAtActionStart(preferredAxis, world) {
+    if (preferredAxis != null && Math.abs(preferredAxis) >= 0.12) {
       this.facing = preferredAxis > 0 ? 1 : -1;
+      return;
     }
-    // else keep current facing
+    const opp = world && typeof world.findOpponent === "function" ? world.findOpponent(this) : null;
+    if (opp) {
+      this.facing = opp.x >= this.x ? 1 : -1;
+    }
   }
 
   currentAnim() {
@@ -206,22 +215,54 @@ export class CombatEntity {
     return this.manifest.vfx.bySkill[setId]?.draw || null;
   }
 
-  /** World-space sprite draw size (shared with WorldMapScene). */
+  /** Idle frame native size — used so skill frames don't shrink/grow vs idle. */
+  idleNativeSize() {
+    const idle = this.manifest?.moveSets?.idle;
+    const f0 = idle?.frames?.[0]?.file;
+    const img = f0 ? this.images?.[f0] : null;
+    if (img?.complete && img.naturalWidth > 0) {
+      this._idleNative = { w: img.naturalWidth, h: img.naturalHeight };
+      return this._idleNative;
+    }
+    if (this._idleNative) return this._idleNative;
+    const w = idle?.frameSize || CHAR_DRAW_SIZE;
+    const h = idle?.frameHeight || w;
+    return { w, h };
+  }
+
+  /**
+   * World draw size for current frame (preserve aspect, normalize to idle height).
+   * Fixes J/K/U/I skill looking smaller than idle when sheet canvases differ.
+   */
   drawSize() {
-    return CHAR_DRAW_SIZE;
+    const dim = this.drawDim();
+    return Math.max(dim.w, dim.h);
+  }
+
+  drawDim() {
+    const meta = this.currentFrameMeta();
+    const file = meta?.file;
+    const img = file ? this.images?.[file] : null;
+    const nw = img?.naturalWidth || this.manifest?.moveSets?.[this.resolveMoveSetId(this.currentAnim())]?.frameSize || CHAR_DRAW_SIZE;
+    const nh = img?.naturalHeight || nw;
+    const idle = this.idleNativeSize();
+    // Map this frame's canvas height relative to idle so body stays same on-screen size
+    const drawH = CHAR_DRAW_SIZE * (nh / Math.max(1, idle.h));
+    const drawW = drawH * (nw / Math.max(1, nh));
+    return { w: drawW, h: drawH };
   }
 
   worldBox(normBox) {
     if (!normBox) return null;
-    const draw = this.drawSize();
+    const dim = this.drawDim();
     const foot = this.currentFrameMeta()?.footAnchor || { x: 0.5, y: 0.92 };
     // Sprite drawn so footAnchor sits on (x,y) — same as world draw
-    const left = this.x - foot.x * draw;
-    const top = this.y - foot.y * draw;
-    const bx = left + normBox.x * draw;
-    const by = top + normBox.y * draw;
-    const bw = normBox.w * draw;
-    const bh = normBox.h * draw;
+    const left = this.x - foot.x * dim.w;
+    const top = this.y - foot.y * dim.h;
+    const bx = left + normBox.x * dim.w;
+    const by = top + normBox.y * dim.h;
+    const bw = normBox.w * dim.w;
+    const bh = normBox.h * dim.h;
     // Mirror hit/hurt around foot when facing left
     if (this.facing < 0) {
       const mirroredX = this.x - ((bx + bw) - this.x);
@@ -247,14 +288,14 @@ export class CombatEntity {
     this.stateTime = 0;
   }
 
-  tryAttack(kind, sfx, facingHint) {
+  tryAttack(kind, sfx, facingHint, world) {
     if (!this.alive) return;
     if ([CombatState.Startup, CombatState.Active, CombatState.Recovery, CombatState.Hitstun, CombatState.Dash].includes(this.state)) {
       return;
     }
     if (this.state === CombatState.Block) return;
 
-    this.lockFacingAtActionStart(facingHint);
+    this.lockFacingAtActionStart(facingHint, world);
     // Light→normal_attack, Heavy→skill_1, Skill→skill_2 (see manifest.inputMap)
     const map = { light: "light", heavy: "heavy", skill: "skill" };
     this.animName = map[kind] || "light";
@@ -312,12 +353,12 @@ export class CombatEntity {
     }
   }
 
-  tryBurst(sfx, facingHint) {
+  tryBurst(sfx, facingHint, world) {
     if (!this.alive) return;
     if (this.inBurst) return;
     if (this.mp < (this.burstCfg.mpCost || 35)) return;
     if ([CombatState.Hitstun].includes(this.state)) return;
-    this.lockFacingAtActionStart(facingHint);
+    this.lockFacingAtActionStart(facingHint, world);
     this.mp -= this.burstCfg.mpCost || 35;
     this.burstTimer = this.burstCfg.duration || 6;
     // Burst keeps buff state; animation/SFX come from skill_3 set (manifest.inputMap)
@@ -374,23 +415,23 @@ export class CombatEntity {
     this.mp = Math.min(this.maxMp, this.mp + dt * 4);
 
     if (this.ai) this._updateAi(dt, world);
-    else if (input) this._handleInput(input);
+    else if (input) this._handleInput(input, world);
 
     this._updateState(dt);
     this._integrate(dt, world);
     this._updateAnim(dt);
   }
 
-  _handleInput(input) {
+  _handleInput(input, world) {
     if (this.state === CombatState.Hitstun || this.state === CombatState.Dash) return;
 
     // Attacks / burst / dash ONLY on edge-triggered presses — never held auto-fire.
     const faceHint = input.MoveX;
-    if (input.BurstPressed) this.tryBurst("burst_on", faceHint);
+    if (input.BurstPressed) this.tryBurst("burst_on", faceHint, world);
     if (input.DashPressed) this.tryDash(input.MoveX, input.MoveY);
-    if (input.LightAttackPressed) this.tryAttack("light", null, faceHint);
-    if (input.HeavyAttackPressed) this.tryAttack("heavy", null, faceHint);
-    if (input.SkillPressed) this.tryAttack("skill", null, faceHint);
+    if (input.LightAttackPressed) this.tryAttack("light", null, faceHint, world);
+    if (input.HeavyAttackPressed) this.tryAttack("heavy", null, faceHint, world);
+    if (input.SkillPressed) this.tryAttack("skill", null, faceHint, world);
     this.tryBlock(!!input.Block);
 
     // Never flip mid-combo from MoveX; only Idle/Move may change facing.
@@ -523,19 +564,19 @@ export class CombatEntity {
     // Remainder = deliberate wait (readable beat-em-up pacing)
 
     if (r < light) {
-      this.tryAttack("light", null, faceHint);
+      this.tryAttack("light", null, faceHint, world);
       this._armAiCooldown(profile, 1);
     } else if (r < heavy) {
-      this.tryAttack("heavy", null, faceHint);
+      this.tryAttack("heavy", null, faceHint, world);
       this._armAiCooldown(profile, 1.15);
     } else if (r < skill) {
-      this.tryAttack("skill", null, faceHint);
+      this.tryAttack("skill", null, faceHint, world);
       this._armAiCooldown(profile, 1.25);
     } else if (r < dash) {
       this.tryDash(dx, dy);
       this._armAiCooldown(profile, 0.9);
     } else if (r < burst) {
-      this.tryBurst("burst_on", faceHint);
+      this.tryBurst("burst_on", faceHint, world);
       this._armAiCooldown(profile, 1.4);
     } else {
       // Hold idle / circle — do nothing this beat

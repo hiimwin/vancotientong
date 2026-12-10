@@ -12,7 +12,7 @@ import { ArenaBackground } from "./background.js";
 import { TouchControls, mergeInput } from "./touchControls.js";
 
 /** Bump this when sprite/audio assets change so browsers skip stale CDN/browser cache. */
-const ASSET_CACHE_VER = "20251210v2";
+const ASSET_CACHE_VER = "20251210v3";
 
 const ELEMENT_META = {
   fire_tier3: { name: "Hỏa Tu", color: "#ff6a2a", short: "Hỏa" },
