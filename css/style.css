@@ -1,0 +1,347 @@
+:root {
+  --bg0: #0b0d12;
+  --bg1: #141821;
+  --panel: #0a101acc;
+  --line: #2e3a52;
+  --text: #e8eefc;
+  --muted: #93a0bd;
+  --fire: #ff6a2a;
+  --fire2: #ffc14d;
+  --hp: #e23d3d;
+  --mp: #3d8be2;
+  --ok: #3ecf8e;
+  --topbar-h: 36px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background:
+    radial-gradient(1000px 600px at 20% -10%, #3a1a10 0%, transparent 55%),
+    radial-gradient(900px 500px at 90% 10%, #1a2748 0%, transparent 50%),
+    linear-gradient(180deg, #0d1018, #090b10);
+  color: var(--text);
+  font-family: "Segoe UI", "Trebuchet MS", sans-serif;
+}
+
+#app {
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 0;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* —— Compact fighting-game topbar (edge strip, free center arena) —— */
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  min-height: var(--topbar-h);
+  padding: 4px 8px;
+  background: #070b12f2;
+  border-bottom: 1px solid #ffffff10;
+  z-index: 5;
+}
+
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-right: 4px;
+}
+
+.topbar h1 {
+  margin: 0;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  color: var(--fire2);
+  text-shadow: 0 0 14px #ff6a2a55;
+  white-space: nowrap;
+}
+
+.topbar .sub {
+  color: var(--muted);
+  font-size: 0.72rem;
+  white-space: nowrap;
+}
+
+.topbar-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+.topbar-group.devices {
+  gap: 8px;
+  margin-left: auto;
+}
+
+.device-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+button, select {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: #1b2436;
+  color: var(--text);
+  border-radius: 6px;
+  padding: 4px 9px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.75rem;
+  line-height: 1.2;
+}
+
+.topbar select {
+  max-width: 110px;
+  padding: 3px 6px;
+}
+
+button:hover, select:hover { border-color: var(--fire); }
+button.active {
+  background: #3a2214;
+  border-color: var(--fire);
+  color: var(--fire2);
+}
+
+#btn-help {
+  flex-shrink: 0;
+}
+
+/* —— Arena fills remaining viewport —— */
+#stage-wrap {
+  position: relative;
+  min-height: 0;
+  border: none;
+  border-radius: 0;
+  overflow: hidden;
+  background: #07090e;
+  box-shadow: none;
+}
+
+#game {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  background: #0a0d14;
+}
+
+/* Slim corner HUD — pinned to top edges, leaves mid-arena for large fighters */
+#hud {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  padding: 6px 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.fighter-hud {
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+  width: min(200px, 22vw);
+  max-width: 220px;
+  padding: 3px 5px;
+  background: #070b1299;
+  border: 1px solid #ffffff12;
+  border-radius: 5px;
+  backdrop-filter: blur(2px);
+}
+
+.fighter-hud.mirror {
+  flex-direction: row-reverse;
+  text-align: right;
+}
+
+.fighter-hud .bars {
+  flex: 1;
+  min-width: 0;
+}
+
+.fighter-hud .name-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px;
+  margin-bottom: 3px;
+}
+
+.fighter-hud.mirror .name-row {
+  flex-direction: row-reverse;
+}
+
+.fighter-hud .name {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fighter-hud img.icon {
+  width: 24px;
+  height: 24px;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  border-radius: 3px;
+  border: 1px solid #ffffff22;
+  background: #0006;
+  flex-shrink: 0;
+}
+
+.bar {
+  height: 5px;
+  border-radius: 2px;
+  background: #000a;
+  overflow: hidden;
+  border: 1px solid #ffffff10;
+  margin-top: 2px;
+}
+
+.bar > i {
+  display: block;
+  height: 100%;
+  width: 100%;
+  transform-origin: left center;
+  transform: scaleX(1);
+}
+
+.fighter-hud.mirror .bar > i {
+  transform-origin: right center;
+}
+
+.bar.hp > i { background: linear-gradient(90deg, #9b1c1c, var(--hp)); }
+.bar.mp > i { background: linear-gradient(90deg, #1c4f9b, var(--mp)); }
+.bar.burst > i { background: linear-gradient(90deg, #7a2a00, var(--fire)); }
+
+.meta {
+  font-size: 0.65rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+#fps-readout {
+  position: absolute;
+  left: 10px;
+  bottom: 8px;
+  font: 11px monospace;
+  color: #93a0bd;
+  pointer-events: none;
+  text-shadow: 0 1px 2px #000a;
+}
+
+/* Collapsible help / remap panel */
+#panel {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 8px;
+  padding: 8px 10px 10px;
+  max-height: min(38vh, 320px);
+  overflow: auto;
+  background: #0a0e16f2;
+  border-top: 1px solid var(--line);
+}
+
+#panel[hidden],
+#panel.collapsed[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 900px) {
+  #panel { grid-template-columns: 1fr; }
+  .topbar-group.devices { margin-left: 0; }
+}
+
+.card {
+  background: #121722cc;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px;
+}
+
+.card h2 {
+  margin: 0 0 6px;
+  font-size: 0.85rem;
+  color: var(--fire2);
+}
+
+.card p, .card li {
+  margin: 0.3rem 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.35;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+kbd {
+  display: inline-block;
+  min-width: 1.3em;
+  padding: 1px 5px;
+  border: 1px solid #4a5878;
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  background: #0f1420;
+  color: #dce6ff;
+  font-size: 0.72rem;
+  margin: 0 1px;
+}
+
+#remap-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.75rem;
+}
+
+#remap-table th, #remap-table td {
+  border-bottom: 1px solid #243049;
+  padding: 4px 3px;
+  text-align: left;
+}
+
+#remap-table button {
+  padding: 3px 7px;
+  font-size: 0.7rem;
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  background: #101826ee;
+  border: 1px solid var(--fire);
+  color: var(--text);
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+  z-index: 20;
+}
+
+.toast.show { opacity: 1; }

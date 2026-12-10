@@ -1,0 +1,26 @@
+[
+  {
+    "i": 0,
+    "path": "D:\\VibeGame\\2DBattle\\assets\\fire_tier3\\raw\\_flow_fetch\\cdp_tile_00.webp",
+    "size": 952550,
+    "type": "image/webp"
+  },
+  {
+    "i": 1,
+    "path": "D:\\VibeGame\\2DBattle\\assets\\fire_tier3\\raw\\_flow_fetch\\cdp_tile_01.webp",
+    "size": 933256,
+    "type": "image/webp"
+  },
+  {
+    "i": 2,
+    "path": "D:\\VibeGame\\2DBattle\\assets\\fire_tier3\\raw\\_flow_fetch\\cdp_tile_02.webp",
+    "size": 901294,
+    "type": "image/webp"
+  },
+  {
+    "i": 3,
+    "path": "D:\\VibeGame\\2DBattle\\assets\\fire_tier3\\raw\\_flow_fetch\\cdp_tile_03.webp",
+    "size": 846104,
+    "type": "image/webp"
+  }
+]

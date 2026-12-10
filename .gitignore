@@ -1,0 +1,28 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
+
+# Secrets / env
+.env
+.env.*
+*.pem
+credentials.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local agent / scratch gens (not game assets)
+_test_*.png
+_test_*.jpg
+_test_*.jpeg
+tools/_qc_*.py
+
+# Optional local caches
+*.log
+.cache/

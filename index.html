@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>2DBattle — Real-Time Action Tu Tiên</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="brand">
+        <h1>2DBattle</h1>
+        <span class="sub">Hỏa Tu · Real-Time</span>
+      </div>
+
+      <div class="topbar-group modes" role="group" aria-label="Chế độ PK">
+        <button type="button" data-mode="p1_vs_bot" class="active" title="1v1 vs Bot">1v1 Bot</button>
+        <button type="button" data-mode="p1_vs_dummy" title="1v1 vs Dummy">1v1 Dummy</button>
+        <button type="button" data-mode="local_2p" title="1v1 Local 2 người">1v1 Local</button>
+        <button type="button" id="btn-restart" title="Đánh lại hiệp">Đánh lại</button>
+        <button type="button" id="btn-sfx" class="active">SFX: Bật</button>
+      </div>
+
+      <div class="topbar-group debug" role="group" aria-label="Debug">
+        <button id="dbg-hitbox" title="Hitbox">Hitbox</button>
+        <button id="dbg-hurtbox" title="Hurtbox">Hurtbox</button>
+        <button id="dbg-foot" title="Foot Anchor">Foot</button>
+        <button id="dbg-fps" class="active" title="FPS">FPS</button>
+      </div>
+
+      <div class="topbar-group devices">
+        <label class="device-label">P1
+          <select id="p1-device">
+            <option value="keyboard">Keyboard</option>
+            <option value="gamepad">Gamepad</option>
+          </select>
+          <select id="p1-pad"></select>
+        </label>
+        <label class="device-label">P2
+          <select id="p2-device">
+            <option value="keyboard">Keyboard</option>
+            <option value="gamepad">Gamepad</option>
+          </select>
+          <select id="p2-pad"></select>
+        </label>
+      </div>
+
+      <button id="btn-help" type="button" aria-expanded="false" aria-controls="panel">Điều khiển ▾</button>
+    </header>
+
+    <div id="stage-wrap">
+      <canvas id="game" width="1280" height="720"></canvas>
+      <div id="hud">
+        <div class="fighter-hud" id="p1-hud">
+          <img class="icon" alt="P1" />
+          <div class="bars">
+            <div class="name-row"><span class="name">P1</span><span class="meta">Idle</span></div>
+            <div class="bar hp"><i></i></div>
+            <div class="bar mp"><i></i></div>
+            <div class="bar burst"><i></i></div>
+          </div>
+        </div>
+        <div class="fighter-hud mirror" id="p2-hud">
+          <img class="icon" alt="P2" />
+          <div class="bars">
+            <div class="name-row"><span class="name">P2</span><span class="meta">Idle</span></div>
+            <div class="bar hp"><i></i></div>
+            <div class="bar mp"><i></i></div>
+            <div class="bar burst"><i></i></div>
+          </div>
+        </div>
+      </div>
+      <div id="fps-readout"></div>
+    </div>
+
+    <div id="panel" class="collapsed" hidden>
+      <section class="card">
+        <h2>Điều khiển</h2>
+        <p><strong>P1:</strong> <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> di chuyển · <kbd>J</kbd> đòn nhẹ · <kbd>K</kbd> trọng kích · <kbd>U</kbd> thương pháp · <kbd>L</kbd> đỡ · <kbd>Shift</kbd> lướt · <kbd>I</kbd> bộc phát.</p>
+        <p><strong>P2:</strong> phím mũi tên + Numpad <kbd>4</kbd>/<kbd>5</kbd>/<kbd>7</kbd>/<kbd>8</kbd>/<kbd>1</kbd>/<kbd>0</kbd>. Cắm tay cầm sẽ ưu tiên gán P2.</p>
+        <p id="pad-info" class="meta"></p>
+      </section>
+
+      <section class="card">
+        <h2>Gán lại phím (localStorage)</h2>
+        <table id="remap-table">
+          <thead><tr><th>Hành động</th><th>P1</th><th>P2</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <div class="controls" style="margin-top:8px">
+          <button id="btn-reset-input">Reset mặc định</button>
+        </div>
+        <h2 style="margin-top:14px">Lối chơi</h2>
+        <ul>
+          <li>Real-time trên map — không chuyển arena.</li>
+          <li>PK / đấu tập: P1 vs Bot, Dummy, hoặc Local 2P.</li>
+          <li>Yêu Hỏa farm trên map để test luồng đánh mở rộng.</li>
+          <li>SFX dùng WebAudio placeholder (không cần file âm thanh).</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script type="module" src="js/game.js"></script>
+</body>
+</html>

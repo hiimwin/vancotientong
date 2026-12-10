@@ -1,0 +1,48 @@
+{
+  "asbCount": 4,
+  "asb": [
+    "https://flow.google.com/asb/ANqvLObCWlMS8oeWTScSEMhA_bVhwDhqE76RPzhD2NFAblN_je7mSCCVQ37xxmiwmZe8YJR08S5CdzN5n1OSQDV1ag5HeC8cQHtA7G9W5aswo6ksPEiUYiV67fa4LTDrv0OnMzQV6wVZ55DHW3O-ZCRS4v2_Jk21PJgw0nKhzS3RFg=s1600-rw",
+    "https://flow.google.com/asb/ANqvLOYbql5-lG33TiNv7QzbB9JZK_tJa2k6-wJja-8zRni0o1UmwAH8jBGhH1dPf0CpqAh9A-nXvGWhBUIEwChyyBLi7zCP8VxI6yEcum--YnnyIbjx3fg6tb6Iswv4Oh9uFdH6HASZiLdzLyVnX9IL6utm7g5LLHCCISF6nkRZcA=s1600-rw",
+    "https://flow.google.com/asb/ANqvLOYwjVUMp_A6HToxzek1F68fdQlj8vW0wnisKva9D-mI4aN-vEWCjTGDO-SJBRswQlc9WSiF65WuZUIPBmAgeZueZJsbOF3CvYSu5mDDh4rhS8ey0lKoaHSgPI1J6VmVllWNbyiCz5pz32WZ_4Srko7ZXF2JOrRPgFglNYqUPw=s1600-rw",
+    "https://flow.google.com/asb/ANqvLObKl9wUxy0S6jdcirF0-8wIg329IsnPAi7y1COVYfGgpVSqEQ66MF9VPyplF2tSJbj6hDPHlWYtnkoA9KRaMKAGLcr9bCmXpq-1AvTHUAFb2rbPc11ELmEnfkwPEE9mjb4jIhMaD79TxULS8XZyQ0PTncB0MVE8PJAHMxAmww=s1600-rw"
+  ],
+  "imgCount": 6,
+  "imgs": [
+    {
+      "src": "https://lh3.googleusercontent.com/ogw/AF2bZyh2Ck7XVKXEl_VnAHJPAQve7A_r4iEktX0FvWBCFbPy1Q=s32-c-mo",
+      "w": 32,
+      "h": 32,
+      "alt": ""
+    },
+    {
+      "src": "https://flow.google.com/asb/ANqvLObCWlMS8oeWTScSEMhA_bVhwDhqE76RPzhD2NFAblN_je7mSCCVQ37xxmiwmZe8YJR08S5CdzN5n1OSQDV1ag5HeC8cQHtA7G9W5aswo6ksPEiUYiV67fa4LTDrv0OnMzQV6wVZ55DHW3O-ZCRS4v2_Jk21PJgw0nKhzS3RFg=s1600-rw",
+      "w": 1344,
+      "h": 756,
+      "alt": ""
+    },
+    {
+      "src": "https://flow.google.com/asb/ANqvLOYbql5-lG33TiNv7QzbB9JZK_tJa2k6-wJja-8zRni0o1UmwAH8jBGhH1dPf0CpqAh9A-nXvGWhBUIEwChyyBLi7zCP8VxI6yEcum--YnnyIbjx3fg6tb6Iswv4Oh9uFdH6HASZiLdzLyVnX9IL6utm7g5LLHCCISF6nkRZcA=s1600-rw",
+      "w": 1344,
+      "h": 756,
+      "alt": "Ô hiển thị hình ảnh của người dùng"
+    },
+    {
+      "src": "https://flow.google.com/asb/ANqvLObCWlMS8oeWTScSEMhA_bVhwDhqE76RPzhD2NFAblN_je7mSCCVQ37xxmiwmZe8YJR08S5CdzN5n1OSQDV1ag5HeC8cQHtA7G9W5aswo6ksPEiUYiV67fa4LTDrv0OnMzQV6wVZ55DHW3O-ZCRS4v2_Jk21PJgw0nKhzS3RFg=s1600-rw",
+      "w": 1344,
+      "h": 756,
+      "alt": "Ô hiển thị hình ảnh của người dùng"
+    },
+    {
+      "src": "https://flow.google.com/asb/ANqvLOYwjVUMp_A6HToxzek1F68fdQlj8vW0wnisKva9D-mI4aN-vEWCjTGDO-SJBRswQlc9WSiF65WuZUIPBmAgeZueZJsbOF3CvYSu5mDDh4rhS8ey0lKoaHSgPI1J6VmVllWNbyiCz5pz32WZ_4Srko7ZXF2JOrRPgFglNYqUPw=s1600-rw",
+      "w": 1344,
+      "h": 756,
+      "alt": "Ô hiển thị hình ảnh của người dùng"
+    },
+    {
+      "src": "https://flow.google.com/asb/ANqvLObKl9wUxy0S6jdcirF0-8wIg329IsnPAi7y1COVYfGgpVSqEQ66MF9VPyplF2tSJbj6hDPHlWYtnkoA9KRaMKAGLcr9bCmXpq-1AvTHUAFb2rbPc11ELmEnfkwPEE9mjb4jIhMaD79TxULS8XZyQ0PTncB0MVE8PJAHMxAmww=s1600-rw",
+      "w": 1344,
+      "h": 756,
+      "alt": "Ô hiển thị hình ảnh của người dùng"
+    }
+  ]
+}

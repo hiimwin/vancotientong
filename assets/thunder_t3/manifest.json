@@ -1,0 +1,2201 @@
+{
+  "id": "thunder_t3",
+  "name": "Ám Lôi Kiếm Tôn",
+  "element": "thunder",
+  "tier": 3,
+  "version": 2,
+  "reference": "assets/thunder_t3/raw/reference_tier3.jpg",
+  "inputMap": {
+    "LightAttack": {
+      "moveSet": "skill_1",
+      "anim": "heavy",
+      "note": "no normal_attack yet; light uses skill_1"
+    },
+    "HeavyAttack": {
+      "moveSet": "skill_1",
+      "anim": "heavy"
+    },
+    "Skill": {
+      "moveSet": "skill_2",
+      "anim": "skill"
+    },
+    "Burst": {
+      "moveSet": "skill_3",
+      "anim": "burst"
+    }
+  },
+  "raw": {
+    "reference": "assets/thunder_t3/raw/reference_tier3.jpg",
+    "moveSetSheets": {
+      "idle": "assets/thunder_t3/raw/idle_sheet.webp",
+      "skill_1": "assets/thunder_t3/raw/skill_1_sheet.webp",
+      "skill_2": "assets/thunder_t3/raw/skill_2_sheet.webp",
+      "skill_3": "assets/thunder_t3/raw/skill_3_sheet.webp"
+    },
+    "vfxSheets": {
+      "skill_1": "assets/thunder_t3/raw/vfx/vfx_skill_1_sheet.webp",
+      "skill_2": "assets/thunder_t3/raw/vfx/vfx_skill_2_sheet.webp",
+      "skill_3": "assets/thunder_t3/raw/vfx/vfx_skill_3_sheet.webp"
+    }
+  },
+  "moveSets": {
+    "idle": {
+      "id": "idle",
+      "source": "assets/thunder_t3/raw/idle_sheet.png",
+      "fallback": false,
+      "frameSize": 304,
+      "grid": {
+        "cols": 3,
+        "rows": 3
+      },
+      "sourceRegion": {
+        "x": 0,
+        "y": 0,
+        "w": 864,
+        "h": 864,
+        "note": "top 75% chroma-keyed"
+      },
+      "placement": {
+        "mode": "translate_only",
+        "scale": 1.0
+      },
+      "spectrogramRef": "assets/thunder_t3/raw/spectrogram_idle_ref.webp",
+      "sheetPath": "assets/thunder_t3/raw/idle_sheet.webp",
+      "frameIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "frames": [
+        {
+          "id": "idle_0",
+          "file": "assets/thunder_t3/frames/idle/f0.png",
+          "index": 0,
+          "grid": {
+            "row": 0,
+            "col": 0
+          },
+          "footAnchor": {
+            "x": 0.5,
+            "y": 0.9602
+          },
+          "center": {
+            "x": 0.5,
+            "y": 0.45
+          },
+          "hurtbox": {
+            "x": 0.34,
+            "y": 0.28,
+            "w": 0.32,
+            "h": 0.58
+          },
+          "hitbox": null,
+          "sfx": {
+            "onEnter": null,
+            "optional": true
+          }
+        },
+        {
+          "id": "idle_1",
+          "file": "assets/thunder_t3/frames/idle/f1.png",
+          "index": 1,
+          "grid": {
+            "row": 0,
+            "col": 1
+          },
+          "footAnchor": {
+            "x": 0.5,
+            "y": 0.9602
+          },
+          "center": {
+            "x": 0.5,
+            "y": 0.45
+          },
+          "hurtbox": {
+            "x": 0.34,
+            "y": 0.28,
+            "w": 0.32,
+            "h": 0.58
+          },
+          "hitbox": null,
+          "sfx": {
+            "onEnter": null,
+            "optional": true
+          }
+        },
+        {
+          "id": "idle_2",
+          "file": "assets/thunder_t3/frames/idle/f2.png",
+          "index": 2,
+          "grid": {
+            "row": 0,
+            "col": 2
+          },
+          "footAnchor": {
+            "x": 0.5,
+            "y": 0.9602
+          },
+          "center": {
+            "x": 0.5,
+            "y": 0.45
+          },
+          "hurtbox": {
+            "x": 0.34,
+            "y": 0.28,
+            "w": 0.32,
+            "h": 0.58
+          },
+          "hitbox": null,
+          "sfx": {
+            "onEnter": null,
+            "optional": true
+          }
+        },
+        {
+          "id": "idle_3",
+          "file": "assets/thunder_t3/frames/idle/f3.png",
+          "index": 3,
+          "grid": {
+            "row": 1,
+            "col": 0
+          },
+          "footAnchor": {
+            "x": 0.5,
+            "y": 0.9602
+          },
+          "center": {
+            "x": 0.5,
+            "y": 0.45
+          },
+          "hurtbox": {
+            "x": 0.34,
+            "y": 0.28,
+            "w": 0.32,
+            "h": 0.58
+          },
+          "hitbox": null,
+          "sfx": {
+            "onEnter": null,
+            "optional": true
+          }
+        },
+        {
+          "id": "idle_4",
+          "file": "assets/thunder_t3/frames/idle/f4.png",
+          "index": 4,
+          "grid": {
+            "row": 1,
+            "col": 1
+          },
+          "footAnchor": {
+            "x": 0.5,
+            "y": 0.9602
+          },
+          "center": {
+            "x": 0.5,
+            "y": 0.45
+          },
+          "hurtbox": {
+            "x": 0.34,
+            "y": 0.28,
+            "w": 0.32,
+            "h": 0.58
+          },
+          "hitbox": null,
+          "sfx": {
+            "onEnter": null,
+            "optional": true
+          }
+        },
+        {
+          "id": "idle_5",
+          "file": "assets/thunder_t3/frames/idle/f5.png",
+          "index": 5,
+          "grid": {
+            "row": 1,
+            "col": 2
+          },
+          "footAnchor": {
+            "x": 0.5,
+            "y": 0.9602
+          },
+          "center": {
+            "x": 0.5,
+            "y": 0.45
+          },
+          "hurtbox": {
+            "x": 0.34,
+            "y": 0.28,
+            "w": 0.32,
+            "h": 0.58
+          },
+          "hitbox": null,
+          "sfx": {
+            "onEnter": null,
+            "optional": true
+          }
+        },
+        {
+          "id": "idle_6",
+          "file": "assets/thunder_t3/frames/idle/f6.png",
+          "index": 6,
+          "grid": {
+            "row": 2,
+            "col": 0
+          },
+          "footAnchor": {
+            "x": 0.5,
+            "y": 0.9602
+          },
+          "center": {
+            "x": 0.5,
+            "y": 0.45
+          },
+          "hurtbox": {
+            "x": 0.34,
+            "y": 0.28,
+            "w": 0.32,
+            "h": 0.58
+          },
+          "hitbox": null,
+          "sfx": {
+            "onEnter": null,
+            "optional": true
+          }
+        },
+        {
+          "id": "idle_7",
+          "file": "assets/thunder_t3/frames/idle/f7.png",
+          "index": 7,
+          "grid": {
+            "row": 2,
+            "col": 1
+          },
+          "footAnchor": {
+            "x": 0.5,
+            "y": 0.9602
+          },
+          "center": {
+            "x": 0.5,
+            "y": 0.45
+          },
+          "hurtbox": {
+            "x": 0.34,
+            "y": 0.28,
+            "w": 0.32,
+            "h": 0.58
+          },
+          "hitbox": null,
+          "sfx": {
+            "onEnter": null,
+            "optional": true
+          }
+        },
+        {
+          "id": "idle_8",
+          "file": "assets/thunder_t3/frames/idle/f8.png",
+          "index": 8,
+          "grid": {
+            "row": 2,
+            "col": 2
+          },
+          "footAnchor": {
+            "x": 0.5,
+            "y": 0.9602
+          },
+          "center": {
+            "x": 0.5,
+            "y": 0.45
+          },
+          "hurtbox": {
+            "x": 0.34,
+            "y": 0.28,
+            "w": 0.32,
+            "h": 0.58
+          },
+          "hitbox": null,
+          "sfx": {
+            "onEnter": null,
+            "optional": true
+          }
+        }
+      ],
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "fps": 8,
+          "loop": true
+        },
+        "burst_idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "fps": 8,
+          "loop": true
+        }
+      },
+      "chromaKey": "#00FF00",
+      "generator": "cursor.GenerateImage"
+    },
+    "skill_1": {
+      "id": "skill_1",
+      "source": "assets/thunder_t3/raw/skill_1_sheet.png",
+      "fallback": false,
+      "frameSize": 304,
+      "grid": {
+        "cols": 3,
+        "rows": 3
+      },
+      "sourceRegion": {
+        "x": 0,
+        "y": 0,
+        "w": 864,
+        "h": 864,
+        "note": "top 75% chroma-keyed"
+      },
+      "placement": {
+        "mode": "translate_only",
+        "scale": 1.0
+      },
+      "spectrogramRef": "assets/thunder_t3/raw/spectrogram_skill_1_ref.webp",
+      "sheetPath": "assets/thunder_t3/raw/skill_1_sheet.webp",
+      "frameIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "frames": [
+        {
+          "id": "skill_1_0",
+          "file": "assets/thunder_t3/frames/skill_1/f0.png",
+          "index": 0,
+          "grid": {
+            "row": 0,
+            "col": 0
+          },
+          "footAnchor": {
+            "x": 0.5,
+            "y": 0.9602
+          },
+          "center": {
+            "x": 0.5,
+            "y": 0.45
+          },
+          "hurtbox": {
+            "x": 0.34,
+            "y": 0.28,
+            "w": 0.32,
+            "h": 0.58
+          },
+          "hitbox": null,
+          "sfx": {
+            "onEnter": null,
+            "optional": true
+          }
+        },
+        {
+          "id": "skill_1_1",
+          "file": "assets/thunder_t3/frames/skill_1/f1.png",
+          "index": 1,
+          "grid": {
+            "row": 0,
+            "col": 1
+          },
+          "footAnchor": {
+            "x": 0.5,
+            "y": 0.9602
+          },
+          "center": {
+            "x": 0.5,
+            "y": 0.45
+          },
+          "hurtbox": {
+            "x": 0.34,
+            "y": 0.28,
+            "w": 0.32,
+            "h": 0.58
+          },
+          "hitbox": null,
+          "sfx": {
+            "onEnter": null,
+            "optional": true
+          }
+        },
+        {
+          "id": "skill_1_2",
+          "file": "assets/thunder_t3/frames/skill_1/f2.png",
+          "index": 2,
+          "grid": {
+            "row": 0,
+            "col": 2
+          },
+          "footAnchor": {
+            "x": 0.5,
+            "y": 0.9602
+          },
+          "center": {
+            "x": 0.5,
+            "y": 0.45
+          },
+          "hurtbox": {
+            "x": 0.34,
+            "y": 0.28,
+            "w": 0.32,
+            "h": 0.58
+          },
+          "hitbox": null,
+          "sfx": {
+            "onEnter": "slot:skill_1_swing",
+            "optional": true
+          }
+        },
+        {
+          "id": "skill_1_3",
+          "file": "assets/thunder_t3/frames/skill_1/f3.png",
+          "index": 3,
+          "grid": {
+            "row": 1,
+            "col": 0
+          },
+          "footAnchor": {
+            "x": 0.5,
+            "y": 0.9602
+          },
+          "center": {
+            "x": 0.5,
+            "y": 0.45
+          },
+          "hurtbox": {
+            "x": 0.34,
+            "y": 0.28,
+            "w": 0.32,
+            "h": 0.58
+          },
+          "hitbox": {
+            "x": 0.42,
+            "y": 0.1,
+            "w": 0.3,
+            "h": 0.4,
+            "damage": 8,
+            "knockback": 120
+          },
+          "sfx": {
+            "onEnter": "slot:skill_1_swing",
+            "optional": true
+          }
+        },
+        {
+          "id": "skill_1_4",
+          "file": "assets/thunder_t3/frames/skill_1/f4.png",
+          "index": 4,
+          "grid": {
+            "row": 1,
+            "col": 1
+          },
+          "footAnchor": {
+            "x": 0.5,
+            "y": 0.9602
+          },
+          "center": {
+            "x": 0.5,
+            "y": 0.45
+          },
+          "hurtbox": {
+            "x": 0.34,
+            "y": 0.28,
+            "w": 0.32,
+            "h": 0.58
+          },
+          "hitbox": {
+            "x": 0.42,
+            "y": 0.1,
+            "w": 0.3,
+            "h": 0.4,
+            "damage": 8,
+            "knockback": 120
+          },
+          "sfx": {
+            "onEnter": "slot:skill_1_impact",
+            "optional": true
+          }
+        },
+        {
+          "id": "skill_1_5",
+          "file": "assets/thunder_t3/frames/skill_1/f5.png",
+          "index": 5,
+          "grid": {
+            "row": 1,
+            "col": 2
+          },
+          "footAnchor": {
+            "x": 0.5,
+            "y": 0.9602
+          },
+          "center": {
+            "x": 0.5,
+            "y": 0.45
+          },
+          "hurtbox": {
+            "x": 0.34,
+            "y": 0.28,
+            "w": 0.32,
+            "h": 0.58
+          },
+          "hitbox": {
+            "x": 0.4,
+            "y": 0.3,
+            "w": 0.4,
+            "h": 0.5,
+            "damage": 14,
+            "knockback": 260
+          },
+          "sfx": {
+            "onEnter": "slot:skill_1_impact",
+            "optional": true
+          }
+        },
+        {
+          "id": "skill_1_6",
+          "file": "assets/thunder_t3/frames/skill_1/f6.png",
+          "index": 6,
+          "grid": {
+            "row": 2,
+            "col": 0
+          },
+          "footAnchor": {
+            "x": 0.5,
+            "y": 0.9602
+          },
+          "center": {
+            "x": 0.5,
+            "y": 0.45
+          },
+          "hurtbox": {
+            "x": 0.34,
+            "y": 0.28,
+            "w": 0.32,
+            "h": 0.58
+          },
+          "hitbox": {
+            "x": 0.4,
+            "y": 0.3,
+            "w": 0.4,
+            "h": 0.5,
+            "damage": 14,
+            "knockback": 260
+          },
+          "sfx": {
+            "onEnter": "slot:skill_1_burst",
+            "optional": true
+          }
+        },
+        {
+          "id": "skill_1_7",
+          "file": "assets/thunder_t3/frames/skill_1/f7.png",
+          "index": 7,
+          "grid": {
+            "row": 2,
+            "col": 1
+          },
+          "footAnchor": {
+            "x": 0.5,
+            "y": 0.9602
+          },
+          "center": {
+            "x": 0.5,
+            "y": 0.45
+          },
+          "hurtbox": {
+            "x": 0.34,
+            "y": 0.28,
+            "w": 0.32,
+            "h": 0.58
+          },
+          "hitbox": null,
+          "sfx": {
+            "onEnter": "slot:skill_1_burst",
+            "optional": true
+          }
+        },
+        {
+          "id": "skill_1_8",
+          "file": "assets/thunder_t3/frames/skill_1/f8.png",
+          "index": 8,
+          "grid": {
+            "row": 2,
+            "col": 2
+          },
+          "footAnchor": {
+            "x": 0.5,
+            "y": 0.9602
+          },
+          "center": {
+            "x": 0.5,
+            "y": 0.45
+          },
+          "hurtbox": {
+            "x": 0.34,
+            "y": 0.28,
+            "w": 0.32,
+            "h": 0.58
+          },
+          "hitbox": null,
+          "sfx": {
+            "onEnter": null,
+            "optional": true
+          }
+        }
+      ],
+      "animations": {
+        "heavy": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "fps": 12,
+          "loop": false,
+          "startup": 2,
+          "active": [
+            5,
+            6
+          ],
+          "recovery": 2
+        }
+      },
+      "chromaKey": "#00FF00",
+      "generator": "cursor.GenerateImage",
+      "vfx": "vfx_skill_1",
+      "vfxRef": "vfx.bySkill.skill_1"
+    },
+    "skill_2": {
+      "id": "skill_2",
+      "source": "assets/thunder_t3/raw/skill_2_sheet.png",
+      "fallback": false,
+      "frameSize": 304,
+      "grid": {
+        "cols": 3,
+        "rows": 3
+      },
+      "sourceRegion": {
+        "x": 0,
+        "y": 0,
+        "w": 864,
+        "h": 864,
+        "note": "top 75% chroma-keyed"
+      },
+      "placement": {
+        "mode": "translate_only",
+        "scale": 1.0
+      },
+      "spectrogramRef": "assets/thunder_t3/raw/spectrogram_skill_2_ref.webp",
+      "sheetPath": "assets/thunder_t3/raw/skill_2_sheet.webp",
+      "frameIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "frames": [
+        {
+          "id": "skill_2_0",
+          "file": "assets/thunder_t3/frames/skill_2/f0.png",
+          "index": 0,
+          "grid": {
+            "row": 0,
+            "col": 0
+          },
+          "footAnchor": {
+            "x": 0.5,
+            "y": 0.9602
+          },
+          "center": {
+            "x": 0.5,
+            "y": 0.45
+          },
+          "hurtbox": {
+            "x": 0.34,
+            "y": 0.28,
+            "w": 0.32,
+            "h": 0.58
+          },
+          "hitbox": null,
+          "sfx": {
+            "onEnter": null,
+            "optional": true
+          }
+        },
+        {
+          "id": "skill_2_1",
+          "file": "assets/thunder_t3/frames/skill_2/f1.png",
+          "index": 1,
+          "grid": {
+            "row": 0,
+            "col": 1
+          },
+          "footAnchor": {
+            "x": 0.5,
+            "y": 0.9602
+          },
+          "center": {
+            "x": 0.5,
+            "y": 0.45
+          },
+          "hurtbox": {
+            "x": 0.34,
+            "y": 0.28,
+            "w": 0.32,
+            "h": 0.58
+          },
+          "hitbox": null,
+          "sfx": {
+            "onEnter": null,
+            "optional": true
+          }
+        },
+        {
+          "id": "skill_2_2",
+          "file": "assets/thunder_t3/frames/skill_2/f2.png",
+          "index": 2,
+          "grid": {
+            "row": 0,
+            "col": 2
+          },
+          "footAnchor": {
+            "x": 0.5,
+            "y": 0.9602
+          },
+          "center": {
+            "x": 0.5,
+            "y": 0.45
+          },
+          "hurtbox": {
+            "x": 0.34,
+            "y": 0.28,
+            "w": 0.32,
+            "h": 0.58
+          },
+          "hitbox": {
+            "x": 0.5,
+            "y": 0.35,
+            "w": 0.4,
+            "h": 0.3,
+            "damage": 8,
+            "knockback": 140
+          },
+          "sfx": {
+            "onEnter": "slot:skill_2_swing",
+            "optional": true
+          }
+        },
+        {
+          "id": "skill_2_3",
+          "file": "assets/thunder_t3/frames/skill_2/f3.png",
+          "index": 3,
+          "grid": {
+            "row": 1,
+            "col": 0
+          },
+          "footAnchor": {
+            "x": 0.5,
+            "y": 0.9602
+          },
+          "center": {
+            "x": 0.5,
+            "y": 0.45
+          },
+          "hurtbox": {
+            "x": 0.34,
+            "y": 0.28,
+            "w": 0.32,
+            "h": 0.58
+          },
+          "hitbox": {
+            "x": 0.5,
+            "y": 0.35,
+            "w": 0.4,
+            "h": 0.3,
+            "damage": 8,
+            "knockback": 140
+          },
+          "sfx": {
+            "onEnter": "slot:skill_2_swing",
+            "optional": true
+          }
+        },
+        {
+          "id": "skill_2_4",
+          "file": "assets/thunder_t3/frames/skill_2/f4.png",
+          "index": 4,
+          "grid": {
+            "row": 1,
+            "col": 1
+          },
+          "footAnchor": {
+            "x": 0.5,
+            "y": 0.9602
+          },
+          "center": {
+            "x": 0.5,
+            "y": 0.45
+          },
+          "hurtbox": {
+            "x": 0.34,
+            "y": 0.28,
+            "w": 0.32,
+            "h": 0.58
+          },
+          "hitbox": {
+            "x": 0.3,
+            "y": 0.25,
+            "w": 0.55,
+            "h": 0.45,
+            "damage": 12,
+            "knockback": 220
+          },
+          "sfx": {
+            "onEnter": "slot:skill_2_impact",
+            "optional": true
+          }
+        },
+        {
+          "id": "skill_2_5",
+          "file": "assets/thunder_t3/frames/skill_2/f5.png",
+          "index": 5,
+          "grid": {
+            "row": 1,
+            "col": 2
+          },
+          "footAnchor": {
+            "x": 0.5,
+            "y": 0.9602
+          },
+          "center": {
+            "x": 0.5,
+            "y": 0.45
+          },
+          "hurtbox": {
+            "x": 0.34,
+            "y": 0.28,
+            "w": 0.32,
+            "h": 0.58
+          },
+          "hitbox": {
+            "x": 0.3,
+            "y": 0.25,
+            "w": 0.55,
+            "h": 0.45,
+            "damage": 12,
+            "knockback": 220
+          },
+          "sfx": {
+            "onEnter": "slot:skill_2_impact",
+            "optional": true
+          }
+        },
+        {
+          "id": "skill_2_6",
+          "file": "assets/thunder_t3/frames/skill_2/f6.png",
+          "index": 6,
+          "grid": {
+            "row": 2,
+            "col": 0
+          },
+          "footAnchor": {
+            "x": 0.5,
+            "y": 0.9602
+          },
+          "center": {
+            "x": 0.5,
+            "y": 0.45
+          },
+          "hurtbox": {
+            "x": 0.34,
+            "y": 0.28,
+            "w": 0.32,
+            "h": 0.58
+          },
+          "hitbox": {
+            "x": 0.3,
+            "y": 0.25,
+            "w": 0.55,
+            "h": 0.45,
+            "damage": 12,
+            "knockback": 220
+          },
+          "sfx": {
+            "onEnter": "slot:skill_2_burst",
+            "optional": true
+          }
+        },
+        {
+          "id": "skill_2_7",
+          "file": "assets/thunder_t3/frames/skill_2/f7.png",
+          "index": 7,
+          "grid": {
+            "row": 2,
+            "col": 1
+          },
+          "footAnchor": {
+            "x": 0.5,
+            "y": 0.9602
+          },
+          "center": {
+            "x": 0.5,
+            "y": 0.45
+          },
+          "hurtbox": {
+            "x": 0.34,
+            "y": 0.28,
+            "w": 0.32,
+            "h": 0.58
+          },
+          "hitbox": null,
+          "sfx": {
+            "onEnter": "slot:skill_2_burst",
+            "optional": true
+          }
+        },
+        {
+          "id": "skill_2_8",
+          "file": "assets/thunder_t3/frames/skill_2/f8.png",
+          "index": 8,
+          "grid": {
+            "row": 2,
+            "col": 2
+          },
+          "footAnchor": {
+            "x": 0.5,
+            "y": 0.9602
+          },
+          "center": {
+            "x": 0.5,
+            "y": 0.45
+          },
+          "hurtbox": {
+            "x": 0.34,
+            "y": 0.28,
+            "w": 0.32,
+            "h": 0.58
+          },
+          "hitbox": null,
+          "sfx": {
+            "onEnter": null,
+            "optional": true
+          }
+        }
+      ],
+      "animations": {
+        "skill": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "fps": 13,
+          "loop": false,
+          "startup": 2,
+          "active": [
+            3,
+            4,
+            5,
+            6
+          ],
+          "recovery": 2
+        }
+      },
+      "chromaKey": "#00FF00",
+      "generator": "cursor.GenerateImage",
+      "vfx": "vfx_skill_2",
+      "vfxRef": "vfx.bySkill.skill_2"
+    },
+    "skill_3": {
+      "id": "skill_3",
+      "source": "assets/thunder_t3/raw/skill_3_sheet.png",
+      "fallback": false,
+      "frameSize": 304,
+      "grid": {
+        "cols": 3,
+        "rows": 3
+      },
+      "sourceRegion": {
+        "x": 0,
+        "y": 0,
+        "w": 864,
+        "h": 864,
+        "note": "top 75% chroma-keyed"
+      },
+      "placement": {
+        "mode": "translate_only",
+        "scale": 1.0
+      },
+      "spectrogramRef": "assets/thunder_t3/raw/spectrogram_skill_3_ref.webp",
+      "sheetPath": "assets/thunder_t3/raw/skill_3_sheet.webp",
+      "frameIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "frames": [
+        {
+          "id": "skill_3_0",
+          "file": "assets/thunder_t3/frames/skill_3/f0.png",
+          "index": 0,
+          "grid": {
+            "row": 0,
+            "col": 0
+          },
+          "footAnchor": {
+            "x": 0.5,
+            "y": 0.9602
+          },
+          "center": {
+            "x": 0.5,
+            "y": 0.45
+          },
+          "hurtbox": {
+            "x": 0.34,
+            "y": 0.28,
+            "w": 0.32,
+            "h": 0.58
+          },
+          "hitbox": null,
+          "sfx": {
+            "onEnter": null,
+            "optional": true
+          }
+        },
+        {
+          "id": "skill_3_1",
+          "file": "assets/thunder_t3/frames/skill_3/f1.png",
+          "index": 1,
+          "grid": {
+            "row": 0,
+            "col": 1
+          },
+          "footAnchor": {
+            "x": 0.5,
+            "y": 0.9602
+          },
+          "center": {
+            "x": 0.5,
+            "y": 0.45
+          },
+          "hurtbox": {
+            "x": 0.34,
+            "y": 0.28,
+            "w": 0.32,
+            "h": 0.58
+          },
+          "hitbox": null,
+          "sfx": {
+            "onEnter": null,
+            "optional": true
+          }
+        },
+        {
+          "id": "skill_3_2",
+          "file": "assets/thunder_t3/frames/skill_3/f2.png",
+          "index": 2,
+          "grid": {
+            "row": 0,
+            "col": 2
+          },
+          "footAnchor": {
+            "x": 0.5,
+            "y": 0.9602
+          },
+          "center": {
+            "x": 0.5,
+            "y": 0.45
+          },
+          "hurtbox": {
+            "x": 0.34,
+            "y": 0.28,
+            "w": 0.32,
+            "h": 0.58
+          },
+          "hitbox": null,
+          "sfx": {
+            "onEnter": "slot:skill_3_swing",
+            "optional": true
+          }
+        },
+        {
+          "id": "skill_3_3",
+          "file": "assets/thunder_t3/frames/skill_3/f3.png",
+          "index": 3,
+          "grid": {
+            "row": 1,
+            "col": 0
+          },
+          "footAnchor": {
+            "x": 0.5,
+            "y": 0.9602
+          },
+          "center": {
+            "x": 0.5,
+            "y": 0.45
+          },
+          "hurtbox": {
+            "x": 0.34,
+            "y": 0.28,
+            "w": 0.32,
+            "h": 0.58
+          },
+          "hitbox": {
+            "x": 0.28,
+            "y": 0.25,
+            "w": 0.44,
+            "h": 0.45,
+            "damage": 10,
+            "knockback": 160
+          },
+          "sfx": {
+            "onEnter": "slot:skill_3_swing",
+            "optional": true
+          }
+        },
+        {
+          "id": "skill_3_4",
+          "file": "assets/thunder_t3/frames/skill_3/f4.png",
+          "index": 4,
+          "grid": {
+            "row": 1,
+            "col": 1
+          },
+          "footAnchor": {
+            "x": 0.5,
+            "y": 0.9602
+          },
+          "center": {
+            "x": 0.5,
+            "y": 0.45
+          },
+          "hurtbox": {
+            "x": 0.34,
+            "y": 0.28,
+            "w": 0.32,
+            "h": 0.58
+          },
+          "hitbox": {
+            "x": 0.28,
+            "y": 0.25,
+            "w": 0.44,
+            "h": 0.45,
+            "damage": 10,
+            "knockback": 160
+          },
+          "sfx": {
+            "onEnter": "slot:skill_3_impact",
+            "optional": true
+          }
+        },
+        {
+          "id": "skill_3_5",
+          "file": "assets/thunder_t3/frames/skill_3/f5.png",
+          "index": 5,
+          "grid": {
+            "row": 1,
+            "col": 2
+          },
+          "footAnchor": {
+            "x": 0.5,
+            "y": 0.9602
+          },
+          "center": {
+            "x": 0.5,
+            "y": 0.45
+          },
+          "hurtbox": {
+            "x": 0.34,
+            "y": 0.28,
+            "w": 0.32,
+            "h": 0.58
+          },
+          "hitbox": {
+            "x": 0.18,
+            "y": 0.2,
+            "w": 0.64,
+            "h": 0.55,
+            "damage": 18,
+            "knockback": 300
+          },
+          "sfx": {
+            "onEnter": "slot:skill_3_impact",
+            "optional": true
+          }
+        },
+        {
+          "id": "skill_3_6",
+          "file": "assets/thunder_t3/frames/skill_3/f6.png",
+          "index": 6,
+          "grid": {
+            "row": 2,
+            "col": 0
+          },
+          "footAnchor": {
+            "x": 0.5,
+            "y": 0.9602
+          },
+          "center": {
+            "x": 0.5,
+            "y": 0.45
+          },
+          "hurtbox": {
+            "x": 0.34,
+            "y": 0.28,
+            "w": 0.32,
+            "h": 0.58
+          },
+          "hitbox": {
+            "x": 0.18,
+            "y": 0.2,
+            "w": 0.64,
+            "h": 0.55,
+            "damage": 18,
+            "knockback": 300
+          },
+          "sfx": {
+            "onEnter": "slot:skill_3_burst",
+            "optional": true
+          }
+        },
+        {
+          "id": "skill_3_7",
+          "file": "assets/thunder_t3/frames/skill_3/f7.png",
+          "index": 7,
+          "grid": {
+            "row": 2,
+            "col": 1
+          },
+          "footAnchor": {
+            "x": 0.5,
+            "y": 0.9602
+          },
+          "center": {
+            "x": 0.5,
+            "y": 0.45
+          },
+          "hurtbox": {
+            "x": 0.34,
+            "y": 0.28,
+            "w": 0.32,
+            "h": 0.58
+          },
+          "hitbox": null,
+          "sfx": {
+            "onEnter": "slot:skill_3_burst",
+            "optional": true
+          }
+        },
+        {
+          "id": "skill_3_8",
+          "file": "assets/thunder_t3/frames/skill_3/f8.png",
+          "index": 8,
+          "grid": {
+            "row": 2,
+            "col": 2
+          },
+          "footAnchor": {
+            "x": 0.5,
+            "y": 0.9602
+          },
+          "center": {
+            "x": 0.5,
+            "y": 0.45
+          },
+          "hurtbox": {
+            "x": 0.34,
+            "y": 0.28,
+            "w": 0.32,
+            "h": 0.58
+          },
+          "hitbox": null,
+          "sfx": {
+            "onEnter": null,
+            "optional": true
+          }
+        }
+      ],
+      "animations": {
+        "burst": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "fps": 11,
+          "loop": false,
+          "startup": 3,
+          "active": [
+            4,
+            5,
+            6
+          ],
+          "recovery": 2
+        }
+      },
+      "chromaKey": "#00FF00",
+      "generator": "cursor.GenerateImage",
+      "vfx": "vfx_skill_3",
+      "vfxRef": "vfx.bySkill.skill_3"
+    }
+  },
+  "combat": {
+    "animations": {
+      "idle": {
+        "moveSet": "idle",
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "fps": 8,
+        "loop": true
+      },
+      "burst_idle": {
+        "moveSet": "idle",
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "fps": 8,
+        "loop": true
+      },
+      "move": {
+        "moveSet": "idle",
+        "frames": [
+          0,
+          1,
+          2
+        ],
+        "fps": 10,
+        "loop": true
+      },
+      "light": {
+        "moveSet": "skill_1",
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "fps": 12,
+        "loop": false,
+        "startup": 2,
+        "active": [
+          5,
+          6
+        ],
+        "recovery": 2
+      },
+      "heavy": {
+        "moveSet": "skill_1",
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "fps": 12,
+        "loop": false,
+        "startup": 2,
+        "active": [
+          5,
+          6
+        ],
+        "recovery": 2
+      },
+      "skill": {
+        "moveSet": "skill_2",
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "fps": 13,
+        "loop": false,
+        "startup": 2,
+        "active": [
+          3,
+          4,
+          5,
+          6
+        ],
+        "recovery": 2
+      },
+      "burst": {
+        "moveSet": "skill_3",
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "fps": 11,
+        "loop": false,
+        "startup": 3,
+        "active": [
+          4,
+          5,
+          6
+        ],
+        "recovery": 2
+      },
+      "block": {
+        "moveSet": "idle",
+        "frames": [
+          0
+        ],
+        "fps": 1,
+        "loop": true
+      },
+      "hit": {
+        "moveSet": "idle",
+        "frames": [
+          2,
+          0
+        ],
+        "fps": 10,
+        "loop": false
+      },
+      "dash": {
+        "moveSet": "idle",
+        "frames": [
+          1,
+          2
+        ],
+        "fps": 14,
+        "loop": false
+      }
+    }
+  },
+  "audio": {
+    "mode": "wav_files",
+    "enabledDefault": true,
+    "fileSlots": {
+      "paths": {
+        "idle_swing": "assets/thunder_t3/audio/idle_swing.wav",
+        "idle_impact": "assets/thunder_t3/audio/idle_impact.wav",
+        "idle_burst": "assets/thunder_t3/audio/idle_burst.wav",
+        "idle_full_action": "assets/thunder_t3/audio/idle_full_action.wav",
+        "skill_1_swing": "assets/thunder_t3/audio/skill_1_swing.wav",
+        "skill_1_impact": "assets/thunder_t3/audio/skill_1_impact.wav",
+        "skill_1_burst": "assets/thunder_t3/audio/skill_1_burst.wav",
+        "skill_1_full_action": "assets/thunder_t3/audio/skill_1_full_action.wav",
+        "skill_2_swing": "assets/thunder_t3/audio/skill_2_swing.wav",
+        "skill_2_impact": "assets/thunder_t3/audio/skill_2_impact.wav",
+        "skill_2_burst": "assets/thunder_t3/audio/skill_2_burst.wav",
+        "skill_2_full_action": "assets/thunder_t3/audio/skill_2_full_action.wav",
+        "skill_3_swing": "assets/thunder_t3/audio/skill_3_swing.wav",
+        "skill_3_impact": "assets/thunder_t3/audio/skill_3_impact.wav",
+        "skill_3_burst": "assets/thunder_t3/audio/skill_3_burst.wav",
+        "skill_3_full_action": "assets/thunder_t3/audio/skill_3_full_action.wav",
+        "burst_on": "assets/thunder_t3/audio/skill_3_burst.wav",
+        "vfx_skill_1_swing": "assets/thunder_t3/audio/vfx_skill_1_swing.wav",
+        "vfx_skill_1_impact": "assets/thunder_t3/audio/vfx_skill_1_impact.wav",
+        "vfx_skill_1_burst": "assets/thunder_t3/audio/vfx_skill_1_burst.wav",
+        "vfx_skill_1_full_action": "assets/thunder_t3/audio/vfx_skill_1_full_action.wav",
+        "vfx_skill_2_swing": "assets/thunder_t3/audio/vfx_skill_2_swing.wav",
+        "vfx_skill_2_impact": "assets/thunder_t3/audio/vfx_skill_2_impact.wav",
+        "vfx_skill_2_burst": "assets/thunder_t3/audio/vfx_skill_2_burst.wav",
+        "vfx_skill_2_full_action": "assets/thunder_t3/audio/vfx_skill_2_full_action.wav",
+        "vfx_skill_3_swing": "assets/thunder_t3/audio/vfx_skill_3_swing.wav",
+        "vfx_skill_3_impact": "assets/thunder_t3/audio/vfx_skill_3_impact.wav",
+        "vfx_skill_3_burst": "assets/thunder_t3/audio/vfx_skill_3_burst.wav",
+        "vfx_skill_3_full_action": "assets/thunder_t3/audio/vfx_skill_3_full_action.wav"
+      }
+    }
+  },
+  "stats": {
+    "hp": 100,
+    "mp": 80,
+    "moveSpeed": 160,
+    "dashSpeed": 420,
+    "dashDuration": 0.16,
+    "burst": {
+      "duration": 6.0,
+      "damageMul": 1.45,
+      "speedMul": 1.25,
+      "mpCost": 35
+    }
+  },
+  "notes": [
+    "Generated via cursor.GenerateImage once per move set; chroma #00FF00 → RGBA",
+    "Tier-3 reference is the rightmost design in reference_tier3.jpg"
+  ],
+  "vfx": {
+    "enabled": true,
+    "imageSmoothingEnabled": false,
+    "note": "Skill VFX locked to element palette (purple-white lightning only); travels right toward enemy",
+    "bySkill": {
+      "skill_1": {
+        "id": "vfx_skill_1",
+        "skill": "skill_1",
+        "source": "assets/thunder_t3/raw/vfx/vfx_skill_1_sheet.png",
+        "sheetPath": "assets/thunder_t3/raw/vfx/vfx_skill_1_sheet.webp",
+        "spectrogramRef": "assets/thunder_t3/raw/vfx/spectrogram_vfx_skill_1_ref.webp",
+        "frameSize": 304,
+        "frameHeight": 281,
+        "grid": {
+          "cols": 3,
+          "rows": 3
+        },
+        "direction": "rightward_toward_enemy",
+        "sync": {
+          "withMoveSet": "skill_1",
+          "frameLock": true
+        },
+        "draw": {
+          "imageSmoothingEnabled": false,
+          "worldSize": 128,
+          "offsetX": 28,
+          "offsetY": -18,
+          "blend": "source-over"
+        },
+        "frameIndices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "frames": [
+          {
+            "id": "vfx_skill_1_0",
+            "file": "assets/thunder_t3/frames/vfx/skill_1/f0.png",
+            "index": 0,
+            "grid": {
+              "row": 0,
+              "col": 0
+            },
+            "anchor": {
+              "x": 0.3191,
+              "y": 0.9217
+            },
+            "direction": "right"
+          },
+          {
+            "id": "vfx_skill_1_1",
+            "file": "assets/thunder_t3/frames/vfx/skill_1/f1.png",
+            "index": 1,
+            "grid": {
+              "row": 0,
+              "col": 1
+            },
+            "anchor": {
+              "x": 0.3191,
+              "y": 0.9217
+            },
+            "direction": "right"
+          },
+          {
+            "id": "vfx_skill_1_2",
+            "file": "assets/thunder_t3/frames/vfx/skill_1/f2.png",
+            "index": 2,
+            "grid": {
+              "row": 0,
+              "col": 2
+            },
+            "anchor": {
+              "x": 0.3191,
+              "y": 0.9217
+            },
+            "direction": "right"
+          },
+          {
+            "id": "vfx_skill_1_3",
+            "file": "assets/thunder_t3/frames/vfx/skill_1/f3.png",
+            "index": 3,
+            "grid": {
+              "row": 1,
+              "col": 0
+            },
+            "anchor": {
+              "x": 0.3191,
+              "y": 0.9217
+            },
+            "direction": "right"
+          },
+          {
+            "id": "vfx_skill_1_4",
+            "file": "assets/thunder_t3/frames/vfx/skill_1/f4.png",
+            "index": 4,
+            "grid": {
+              "row": 1,
+              "col": 1
+            },
+            "anchor": {
+              "x": 0.3191,
+              "y": 0.9217
+            },
+            "direction": "right"
+          },
+          {
+            "id": "vfx_skill_1_5",
+            "file": "assets/thunder_t3/frames/vfx/skill_1/f5.png",
+            "index": 5,
+            "grid": {
+              "row": 1,
+              "col": 2
+            },
+            "anchor": {
+              "x": 0.3191,
+              "y": 0.9217
+            },
+            "direction": "right"
+          },
+          {
+            "id": "vfx_skill_1_6",
+            "file": "assets/thunder_t3/frames/vfx/skill_1/f6.png",
+            "index": 6,
+            "grid": {
+              "row": 2,
+              "col": 0
+            },
+            "anchor": {
+              "x": 0.3191,
+              "y": 0.9217
+            },
+            "direction": "right"
+          },
+          {
+            "id": "vfx_skill_1_7",
+            "file": "assets/thunder_t3/frames/vfx/skill_1/f7.png",
+            "index": 7,
+            "grid": {
+              "row": 2,
+              "col": 1
+            },
+            "anchor": {
+              "x": 0.3191,
+              "y": 0.9217
+            },
+            "direction": "right"
+          },
+          {
+            "id": "vfx_skill_1_8",
+            "file": "assets/thunder_t3/frames/vfx/skill_1/f8.png",
+            "index": 8,
+            "grid": {
+              "row": 2,
+              "col": 2
+            },
+            "anchor": {
+              "x": 0.3191,
+              "y": 0.9217
+            },
+            "direction": "right"
+          }
+        ],
+        "animations": {
+          "play": {
+            "frames": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "fps": 12,
+            "loop": false
+          }
+        },
+        "audio": {
+          "full": "assets/thunder_t3/audio/vfx_skill_1_full_action.wav",
+          "swing": "assets/thunder_t3/audio/vfx_skill_1_swing.wav",
+          "impact": "assets/thunder_t3/audio/vfx_skill_1_impact.wav",
+          "burst": "assets/thunder_t3/audio/vfx_skill_1_burst.wav"
+        },
+        "chromaKey": "#00FF00",
+        "generator": "cursor.GenerateImage"
+      },
+      "skill_2": {
+        "id": "vfx_skill_2",
+        "skill": "skill_2",
+        "source": "assets/thunder_t3/raw/vfx/vfx_skill_2_sheet.png",
+        "sheetPath": "assets/thunder_t3/raw/vfx/vfx_skill_2_sheet.webp",
+        "spectrogramRef": "assets/thunder_t3/raw/vfx/spectrogram_vfx_skill_2_ref.webp",
+        "frameSize": 304,
+        "frameHeight": 327,
+        "grid": {
+          "cols": 3,
+          "rows": 3
+        },
+        "direction": "rightward_toward_enemy",
+        "sync": {
+          "withMoveSet": "skill_2",
+          "frameLock": true
+        },
+        "draw": {
+          "imageSmoothingEnabled": false,
+          "worldSize": 128,
+          "offsetX": 28,
+          "offsetY": -18,
+          "blend": "source-over"
+        },
+        "frameIndices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "frames": [
+          {
+            "id": "vfx_skill_2_0",
+            "file": "assets/thunder_t3/frames/vfx/skill_2/f0.png",
+            "index": 0,
+            "grid": {
+              "row": 0,
+              "col": 0
+            },
+            "anchor": {
+              "x": 0.3191,
+              "y": 0.9205
+            },
+            "direction": "right"
+          },
+          {
+            "id": "vfx_skill_2_1",
+            "file": "assets/thunder_t3/frames/vfx/skill_2/f1.png",
+            "index": 1,
+            "grid": {
+              "row": 0,
+              "col": 1
+            },
+            "anchor": {
+              "x": 0.3191,
+              "y": 0.9205
+            },
+            "direction": "right"
+          },
+          {
+            "id": "vfx_skill_2_2",
+            "file": "assets/thunder_t3/frames/vfx/skill_2/f2.png",
+            "index": 2,
+            "grid": {
+              "row": 0,
+              "col": 2
+            },
+            "anchor": {
+              "x": 0.3191,
+              "y": 0.9205
+            },
+            "direction": "right"
+          },
+          {
+            "id": "vfx_skill_2_3",
+            "file": "assets/thunder_t3/frames/vfx/skill_2/f3.png",
+            "index": 3,
+            "grid": {
+              "row": 1,
+              "col": 0
+            },
+            "anchor": {
+              "x": 0.3191,
+              "y": 0.9205
+            },
+            "direction": "right"
+          },
+          {
+            "id": "vfx_skill_2_4",
+            "file": "assets/thunder_t3/frames/vfx/skill_2/f4.png",
+            "index": 4,
+            "grid": {
+              "row": 1,
+              "col": 1
+            },
+            "anchor": {
+              "x": 0.3191,
+              "y": 0.9205
+            },
+            "direction": "right"
+          },
+          {
+            "id": "vfx_skill_2_5",
+            "file": "assets/thunder_t3/frames/vfx/skill_2/f5.png",
+            "index": 5,
+            "grid": {
+              "row": 1,
+              "col": 2
+            },
+            "anchor": {
+              "x": 0.3191,
+              "y": 0.9205
+            },
+            "direction": "right"
+          },
+          {
+            "id": "vfx_skill_2_6",
+            "file": "assets/thunder_t3/frames/vfx/skill_2/f6.png",
+            "index": 6,
+            "grid": {
+              "row": 2,
+              "col": 0
+            },
+            "anchor": {
+              "x": 0.3191,
+              "y": 0.9205
+            },
+            "direction": "right"
+          },
+          {
+            "id": "vfx_skill_2_7",
+            "file": "assets/thunder_t3/frames/vfx/skill_2/f7.png",
+            "index": 7,
+            "grid": {
+              "row": 2,
+              "col": 1
+            },
+            "anchor": {
+              "x": 0.3191,
+              "y": 0.9205
+            },
+            "direction": "right"
+          },
+          {
+            "id": "vfx_skill_2_8",
+            "file": "assets/thunder_t3/frames/vfx/skill_2/f8.png",
+            "index": 8,
+            "grid": {
+              "row": 2,
+              "col": 2
+            },
+            "anchor": {
+              "x": 0.3191,
+              "y": 0.9205
+            },
+            "direction": "right"
+          }
+        ],
+        "animations": {
+          "play": {
+            "frames": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "fps": 12,
+            "loop": false
+          }
+        },
+        "audio": {
+          "full": "assets/thunder_t3/audio/vfx_skill_2_full_action.wav",
+          "swing": "assets/thunder_t3/audio/vfx_skill_2_swing.wav",
+          "impact": "assets/thunder_t3/audio/vfx_skill_2_impact.wav",
+          "burst": "assets/thunder_t3/audio/vfx_skill_2_burst.wav"
+        },
+        "chromaKey": "#00FF00",
+        "generator": "cursor.GenerateImage"
+      },
+      "skill_3": {
+        "id": "vfx_skill_3",
+        "skill": "skill_3",
+        "source": "assets/thunder_t3/raw/vfx/vfx_skill_3_sheet.png",
+        "sheetPath": "assets/thunder_t3/raw/vfx/vfx_skill_3_sheet.webp",
+        "spectrogramRef": "assets/thunder_t3/raw/vfx/spectrogram_vfx_skill_3_ref.webp",
+        "frameSize": 304,
+        "frameHeight": 318,
+        "grid": {
+          "cols": 3,
+          "rows": 3
+        },
+        "direction": "rightward_toward_enemy",
+        "sync": {
+          "withMoveSet": "skill_3",
+          "frameLock": true
+        },
+        "draw": {
+          "imageSmoothingEnabled": false,
+          "worldSize": 128,
+          "offsetX": 28,
+          "offsetY": -18,
+          "blend": "source-over"
+        },
+        "frameIndices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "frames": [
+          {
+            "id": "vfx_skill_3_0",
+            "file": "assets/thunder_t3/frames/vfx/skill_3/f0.png",
+            "index": 0,
+            "grid": {
+              "row": 0,
+              "col": 0
+            },
+            "anchor": {
+              "x": 0.3191,
+              "y": 0.9214
+            },
+            "direction": "right"
+          },
+          {
+            "id": "vfx_skill_3_1",
+            "file": "assets/thunder_t3/frames/vfx/skill_3/f1.png",
+            "index": 1,
+            "grid": {
+              "row": 0,
+              "col": 1
+            },
+            "anchor": {
+              "x": 0.3191,
+              "y": 0.9214
+            },
+            "direction": "right"
+          },
+          {
+            "id": "vfx_skill_3_2",
+            "file": "assets/thunder_t3/frames/vfx/skill_3/f2.png",
+            "index": 2,
+            "grid": {
+              "row": 0,
+              "col": 2
+            },
+            "anchor": {
+              "x": 0.3191,
+              "y": 0.9214
+            },
+            "direction": "right"
+          },
+          {
+            "id": "vfx_skill_3_3",
+            "file": "assets/thunder_t3/frames/vfx/skill_3/f3.png",
+            "index": 3,
+            "grid": {
+              "row": 1,
+              "col": 0
+            },
+            "anchor": {
+              "x": 0.3191,
+              "y": 0.9214
+            },
+            "direction": "right"
+          },
+          {
+            "id": "vfx_skill_3_4",
+            "file": "assets/thunder_t3/frames/vfx/skill_3/f4.png",
+            "index": 4,
+            "grid": {
+              "row": 1,
+              "col": 1
+            },
+            "anchor": {
+              "x": 0.3191,
+              "y": 0.9214
+            },
+            "direction": "right"
+          },
+          {
+            "id": "vfx_skill_3_5",
+            "file": "assets/thunder_t3/frames/vfx/skill_3/f5.png",
+            "index": 5,
+            "grid": {
+              "row": 1,
+              "col": 2
+            },
+            "anchor": {
+              "x": 0.3191,
+              "y": 0.9214
+            },
+            "direction": "right"
+          },
+          {
+            "id": "vfx_skill_3_6",
+            "file": "assets/thunder_t3/frames/vfx/skill_3/f6.png",
+            "index": 6,
+            "grid": {
+              "row": 2,
+              "col": 0
+            },
+            "anchor": {
+              "x": 0.3191,
+              "y": 0.9214
+            },
+            "direction": "right"
+          },
+          {
+            "id": "vfx_skill_3_7",
+            "file": "assets/thunder_t3/frames/vfx/skill_3/f7.png",
+            "index": 7,
+            "grid": {
+              "row": 2,
+              "col": 1
+            },
+            "anchor": {
+              "x": 0.3191,
+              "y": 0.9214
+            },
+            "direction": "right"
+          },
+          {
+            "id": "vfx_skill_3_8",
+            "file": "assets/thunder_t3/frames/vfx/skill_3/f8.png",
+            "index": 8,
+            "grid": {
+              "row": 2,
+              "col": 2
+            },
+            "anchor": {
+              "x": 0.3191,
+              "y": 0.9214
+            },
+            "direction": "right"
+          }
+        ],
+        "animations": {
+          "play": {
+            "frames": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "fps": 12,
+            "loop": false
+          }
+        },
+        "audio": {
+          "full": "assets/thunder_t3/audio/vfx_skill_3_full_action.wav",
+          "swing": "assets/thunder_t3/audio/vfx_skill_3_swing.wav",
+          "impact": "assets/thunder_t3/audio/vfx_skill_3_impact.wav",
+          "burst": "assets/thunder_t3/audio/vfx_skill_3_burst.wav"
+        },
+        "chromaKey": "#00FF00",
+        "generator": "cursor.GenerateImage"
+      }
+    },
+    "skillMap": {
+      "heavy": "skill_1",
+      "skill": "skill_2",
+      "burst": "skill_3",
+      "light": "skill_1"
+    }
+  }
+}
