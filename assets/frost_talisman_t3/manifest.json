@@ -3,7 +3,7 @@
   "name": "Hàn Băng Phù Tiên",
   "element": "frost",
   "tier": 3,
-  "version": 3,
+  "version": 4,
   "reference": "assets/frost_talisman_t3/raw/reference_tier3.jpg",
   "inputMap": {
     "LightAttack": {
@@ -83,7 +83,7 @@
           },
           "footAnchor": {
             "x": 0.5,
-            "y": 0.9624
+            "y": 0.9625
           },
           "center": {
             "x": 0.5,
@@ -111,7 +111,7 @@
           },
           "footAnchor": {
             "x": 0.5,
-            "y": 0.9624
+            "y": 0.9625
           },
           "center": {
             "x": 0.5,
@@ -139,7 +139,7 @@
           },
           "footAnchor": {
             "x": 0.5,
-            "y": 0.9624
+            "y": 0.9625
           },
           "center": {
             "x": 0.5,
@@ -167,7 +167,7 @@
           },
           "footAnchor": {
             "x": 0.5,
-            "y": 0.9624
+            "y": 0.9625
           },
           "center": {
             "x": 0.5,
@@ -195,7 +195,7 @@
           },
           "footAnchor": {
             "x": 0.5,
-            "y": 0.9624
+            "y": 0.9625
           },
           "center": {
             "x": 0.5,
@@ -223,7 +223,7 @@
           },
           "footAnchor": {
             "x": 0.5,
-            "y": 0.9624
+            "y": 0.9625
           },
           "center": {
             "x": 0.5,
@@ -251,7 +251,7 @@
           },
           "footAnchor": {
             "x": 0.5,
-            "y": 0.9624
+            "y": 0.9625
           },
           "center": {
             "x": 0.5,
@@ -279,7 +279,7 @@
           },
           "footAnchor": {
             "x": 0.5,
-            "y": 0.9624
+            "y": 0.9625
           },
           "center": {
             "x": 0.5,
@@ -307,7 +307,7 @@
           },
           "footAnchor": {
             "x": 0.5,
-            "y": 0.9624
+            "y": 0.9625
           },
           "center": {
             "x": 0.5,

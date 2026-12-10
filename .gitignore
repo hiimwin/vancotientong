@@ -26,3 +26,6 @@ tools/_qc_*.py
 # Optional local caches
 *.log
 .cache/
+.firebase/
+firebase-debug.log
+*.cache

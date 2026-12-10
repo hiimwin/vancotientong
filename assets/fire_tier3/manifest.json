@@ -3,7 +3,7 @@
   "name": "Flame Dao Cultivator",
   "element": "fire",
   "tier": 3,
-  "version": 6,
+  "version": 7,
   "classificationNotes": [
     "normal_attack [slash/swing arcs (Flow L->R panel 1)]: assets/fire_tier3/raw/normal_attack_sheet.png",
     "skill_1 [thrust/lunge cones (Flow L->R panel 2)]: assets/fire_tier3/raw/skill_1_sheet.png",
@@ -1137,7 +1137,7 @@
       "id": "idle",
       "source": "assets/fire_tier3/raw/idle_sheet.png",
       "fallback": false,
-      "frameSize": 304,
+      "frameSize": 220,
       "grid": {
         "cols": 3,
         "rows": 3
@@ -1177,7 +1177,7 @@
           },
           "footAnchor": {
             "x": 0.5,
-            "y": 0.9602
+            "y": 0.9631
           },
           "center": {
             "x": 0.5,
@@ -1205,7 +1205,7 @@
           },
           "footAnchor": {
             "x": 0.5,
-            "y": 0.9602
+            "y": 0.9631
           },
           "center": {
             "x": 0.5,
@@ -1233,7 +1233,7 @@
           },
           "footAnchor": {
             "x": 0.5,
-            "y": 0.9602
+            "y": 0.9631
           },
           "center": {
             "x": 0.5,
@@ -1261,7 +1261,7 @@
           },
           "footAnchor": {
             "x": 0.5,
-            "y": 0.9602
+            "y": 0.9631
           },
           "center": {
             "x": 0.5,
@@ -1289,7 +1289,7 @@
           },
           "footAnchor": {
             "x": 0.5,
-            "y": 0.9602
+            "y": 0.9631
           },
           "center": {
             "x": 0.5,
@@ -1317,7 +1317,7 @@
           },
           "footAnchor": {
             "x": 0.5,
-            "y": 0.9602
+            "y": 0.9631
           },
           "center": {
             "x": 0.5,
@@ -1345,7 +1345,7 @@
           },
           "footAnchor": {
             "x": 0.5,
-            "y": 0.9602
+            "y": 0.9631
           },
           "center": {
             "x": 0.5,
@@ -1373,7 +1373,7 @@
           },
           "footAnchor": {
             "x": 0.5,
-            "y": 0.9602
+            "y": 0.9631
           },
           "center": {
             "x": 0.5,
@@ -1401,7 +1401,7 @@
           },
           "footAnchor": {
             "x": 0.5,
-            "y": 0.9602
+            "y": 0.9631
           },
           "center": {
             "x": 0.5,
@@ -2771,14 +2771,14 @@
         "loop": true
       },
       "move": {
-        "set": "normal_attack",
+        "moveSet": "idle",
         "frames": [
           0,
-          1
+          1,
+          2
         ],
-        "fps": 8,
-        "loop": true,
-        "note": "Walk cycle from calm frames only — no slash arcs while moving"
+        "fps": 10,
+        "loop": true
       },
       "light": {
         "set": "normal_attack",
@@ -2846,7 +2846,7 @@
         "recovery": 2
       },
       "block": {
-        "set": "normal_attack",
+        "moveSet": "idle",
         "frames": [
           0
         ],
@@ -2854,7 +2854,7 @@
         "loop": true
       },
       "hit": {
-        "set": "normal_attack",
+        "moveSet": "idle",
         "frames": [
           2,
           0
@@ -2863,12 +2863,12 @@
         "loop": false
       },
       "dash": {
-        "set": "normal_attack",
+        "moveSet": "idle",
         "frames": [
           1,
           2
         ],
-        "fps": 16,
+        "fps": 14,
         "loop": false
       },
       "burst": {

@@ -2,42 +2,53 @@
 <html lang="vi">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>2DBattle — Real-Time Action Tu Tiên</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>2DBattle — Đấu Trường Tu Tiên</title>
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
   <div id="app">
-    <header class="topbar">
+    <header class="topbar" id="topbar">
       <div class="brand">
         <h1>2DBattle</h1>
-        <span class="sub">Hỏa Tu · Real-Time</span>
+        <span class="sub">Đấu Trường Tu Tiên</span>
       </div>
 
       <div class="topbar-group modes" role="group" aria-label="Chế độ PK">
         <button type="button" data-mode="p1_vs_bot" class="active" title="1v1 vs Bot">1v1 Bot</button>
         <button type="button" data-mode="p1_vs_dummy" title="1v1 vs Dummy">1v1 Dummy</button>
-        <button type="button" data-mode="local_2p" title="1v1 Local 2 người">1v1 Local</button>
-        <button type="button" id="btn-restart" title="Đánh lại hiệp">Đánh lại</button>
-        <button type="button" id="btn-sfx" class="active">SFX: Bật</button>
+        <button type="button" data-mode="local_2p" title="1v1 Local 2P">1v1 Local</button>
+        <button type="button" id="btn-restart" title="Đánh lại">Đánh lại</button>
       </div>
 
-      <div class="topbar-group debug" role="group" aria-label="Debug">
-        <button id="dbg-hitbox" title="Hitbox">Hitbox</button>
-        <button id="dbg-hurtbox" title="Hurtbox">Hurtbox</button>
-        <button id="dbg-foot" title="Foot Anchor">Foot</button>
-        <button id="dbg-fps" class="active" title="FPS">FPS</button>
+      <div class="topbar-group elements" role="group" aria-label="Chọn hệ P1">
+        <span class="chip-label">Hệ</span>
+        <button type="button" class="elem-btn active" data-element="fire_tier3" title="Hỏa">🔥 Hỏa</button>
+        <button type="button" class="elem-btn" data-element="wood_t3" title="Mộc">🌿 Mộc</button>
+        <button type="button" class="elem-btn" data-element="thunder_t3" title="Lôi">⚡ Lôi</button>
+        <button type="button" class="elem-btn" data-element="frost_talisman_t3" title="Băng">❄️ Băng</button>
       </div>
 
-      <div class="topbar-group devices">
-        <label class="device-label">P1
+      <div class="topbar-group tools">
+        <button type="button" id="btn-sfx" class="active">SFX</button>
+        <button type="button" id="btn-cfg" aria-expanded="false" aria-controls="cfg-panel">Cấu hình</button>
+        <button type="button" id="btn-help" aria-expanded="false" aria-controls="panel">Phím</button>
+      </div>
+    </header>
+
+    <div id="cfg-panel" class="cfg-panel collapsed" hidden>
+      <div class="cfg-row">
+        <label>P1 thiết bị
           <select id="p1-device">
             <option value="keyboard">Keyboard</option>
             <option value="gamepad">Gamepad</option>
           </select>
           <select id="p1-pad"></select>
         </label>
-        <label class="device-label">P2
+        <label>P2 thiết bị
           <select id="p2-device">
             <option value="keyboard">Keyboard</option>
             <option value="gamepad">Gamepad</option>
@@ -45,12 +56,18 @@
           <select id="p2-pad"></select>
         </label>
       </div>
-
-      <button id="btn-help" type="button" aria-expanded="false" aria-controls="panel">Điều khiển ▾</button>
-    </header>
+      <div class="cfg-row debug" role="group" aria-label="Debug">
+        <button type="button" id="dbg-hitbox">Hitbox</button>
+        <button type="button" id="dbg-hurtbox">Hurtbox</button>
+        <button type="button" id="dbg-foot">Foot</button>
+        <button type="button" id="dbg-fps" class="active">FPS</button>
+      </div>
+      <p class="hint">Desktop: WASD · J/K/U/I · Shift · L &nbsp;|&nbsp; Mobile: xoay ngang + joystick</p>
+    </div>
 
     <div id="stage-wrap">
       <canvas id="game" width="1280" height="720"></canvas>
+
       <div id="hud">
         <div class="fighter-hud" id="p1-hud">
           <img class="icon" alt="P1" />
@@ -59,6 +76,12 @@
             <div class="bar hp"><i></i></div>
             <div class="bar mp"><i></i></div>
             <div class="bar burst"><i></i></div>
+            <div class="cd-row" id="p1-cds">
+              <span data-cd="light"><b>ATK</b><i></i></span>
+              <span data-cd="heavy"><b>S1</b><i></i></span>
+              <span data-cd="skill"><b>S2</b><i></i></span>
+              <span data-cd="burst"><b>S3</b><i></i></span>
+            </div>
           </div>
         </div>
         <div class="fighter-hud mirror" id="p2-hud">
@@ -71,34 +94,53 @@
           </div>
         </div>
       </div>
+
       <div id="fps-readout"></div>
+
+      <!-- Mobile touch layer -->
+      <div id="touch-ui" aria-hidden="true">
+        <div id="vjoy" class="vjoy">
+          <div class="vjoy-base"></div>
+          <div id="vjoy-stick" class="vjoy-stick"></div>
+        </div>
+        <div id="vbtns" class="vbtns">
+          <button type="button" class="vbtn dash" data-action="Dash">Né</button>
+          <button type="button" class="vbtn atk" data-action="LightAttack">ATK</button>
+          <button type="button" class="vbtn s1" data-action="HeavyAttack">S1<span class="cd"></span></button>
+          <button type="button" class="vbtn s2" data-action="Skill">S2<span class="cd"></span></button>
+          <button type="button" class="vbtn s3" data-action="Burst">S3<span class="cd"></span></button>
+        </div>
+      </div>
     </div>
 
     <div id="panel" class="collapsed" hidden>
       <section class="card">
         <h2>Điều khiển</h2>
-        <p><strong>P1:</strong> <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> di chuyển · <kbd>J</kbd> đòn nhẹ · <kbd>K</kbd> trọng kích · <kbd>U</kbd> thương pháp · <kbd>L</kbd> đỡ · <kbd>Shift</kbd> lướt · <kbd>I</kbd> bộc phát.</p>
-        <p><strong>P2:</strong> phím mũi tên + Numpad <kbd>4</kbd>/<kbd>5</kbd>/<kbd>7</kbd>/<kbd>8</kbd>/<kbd>1</kbd>/<kbd>0</kbd>. Cắm tay cầm sẽ ưu tiên gán P2.</p>
+        <p><strong>P1:</strong> <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> · <kbd>J</kbd> ATK · <kbd>K</kbd> Skill1 · <kbd>U</kbd> Skill2 · <kbd>I</kbd> Skill3 · <kbd>L</kbd> đỡ · <kbd>Shift</kbd> né.</p>
+        <p><strong>P2 / Pad:</strong> mũi tên + Numpad, hoặc gamepad.</p>
         <p id="pad-info" class="meta"></p>
       </section>
-
       <section class="card">
-        <h2>Gán lại phím (localStorage)</h2>
+        <h2>Gán lại phím</h2>
         <table id="remap-table">
           <thead><tr><th>Hành động</th><th>P1</th><th>P2</th></tr></thead>
           <tbody></tbody>
         </table>
         <div class="controls" style="margin-top:8px">
-          <button id="btn-reset-input">Reset mặc định</button>
+          <button type="button" id="btn-reset-input">Reset mặc định</button>
         </div>
-        <h2 style="margin-top:14px">Lối chơi</h2>
-        <ul>
-          <li>Real-time trên map — không chuyển arena.</li>
-          <li>PK / đấu tập: P1 vs Bot, Dummy, hoặc Local 2P.</li>
-          <li>Yêu Hỏa farm trên map để test luồng đánh mở rộng.</li>
-          <li>SFX dùng WebAudio placeholder (không cần file âm thanh).</li>
-        </ul>
       </section>
+    </div>
+  </div>
+
+  <!-- Force landscape on phones -->
+  <div id="rotate-gate" hidden>
+    <div class="rotate-card">
+      <div class="rotate-icon" aria-hidden="true">↻</div>
+      <h2>Xoay ngang để chiến đấu</h2>
+      <p>Mobile bắt buộc <strong>landscape</strong> để dùng joystick + đủ skill.</p>
+      <p class="meta">Xoay máy ngang rồi chạm tiếp tục.</p>
+      <button type="button" id="btn-enter-landscape">Vào trận (đã xoay ngang)</button>
     </div>
   </div>
 

@@ -21,6 +21,16 @@ export class WorldMapScene {
       { x: 1200, y: 500, label: "Cột mốc PK" },
     ];
     this.focus = null;
+    /** @type {import('./background.js').ArenaBackground|null} */
+    this.background = null;
+  }
+
+  setBackground(bg) {
+    this.background = bg;
+  }
+
+  rebuildProps() {
+    this.props = this._buildProps();
   }
 
   _buildProps() {
@@ -111,26 +121,22 @@ export class WorldMapScene {
 
   draw(ctx, debug = {}) {
     const cam = this.camera;
-    ctx.save();
-    ctx.translate(-cam.x, -cam.y);
+    ctx.imageSmoothingEnabled = false;
 
-    // Ground
+    // Screen-space parallax backdrop (+ shake)
+    if (this.background) this.background.draw(ctx, cam);
+
+    ctx.save();
+    const sx = this.background?.shakeX || 0;
+    const sy = this.background?.shakeY || 0;
+    ctx.translate(-cam.x + sx, -cam.y + sy);
+
+    // Semi-transparent arena floor over backdrop (keeps foot readable)
     this._drawGround(ctx);
 
-    // Props
+    // Props (toned down so BG reads)
     for (const p of this.props) {
       this._drawProp(ctx, p);
-    }
-
-    // Landmarks
-    ctx.font = "12px monospace";
-    for (const lm of this.landmarks) {
-      ctx.fillStyle = "#ffc14d88";
-      ctx.beginPath();
-      ctx.arc(lm.x, lm.y, 6, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = "#cfd8ffaa";
-      ctx.fillText(lm.label, lm.x + 10, lm.y + 4);
     }
 
     // Entities sorted by y for depth
@@ -141,25 +147,25 @@ export class WorldMapScene {
   }
 
   _drawGround(ctx) {
-    const tile = 64;
-    for (let y = 0; y < this.height; y += tile) {
-      for (let x = 0; x < this.width; x += tile) {
-        const checker = ((x / tile) ^ (y / tile)) & 1;
-        ctx.fillStyle = checker ? "#1a2230" : "#151c28";
-        ctx.fillRect(x, y, tile, tile);
-        // subtle grass speck
-        ctx.fillStyle = "#2a3a2a33";
-        ctx.fillRect(x + 8, y + 10, 3, 3);
-        ctx.fillRect(x + 40, y + 36, 2, 2);
-      }
-    }
-    // Center PK ring
-    ctx.strokeStyle = "#ff6a2a55";
+    const cx = this.width / 2;
+    const cy = this.height / 2;
+    // Soft stone platform ellipse
+    ctx.fillStyle = "#1a1520aa";
+    ctx.beginPath();
+    ctx.ellipse(cx, cy + 20, 380, 160, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = "#ffc14d44";
     ctx.lineWidth = 3;
     ctx.beginPath();
-    ctx.arc(this.width / 2, this.height / 2, 210, 0, Math.PI * 2);
+    ctx.ellipse(cx, cy + 20, 320, 120, 0, 0, Math.PI * 2);
     ctx.stroke();
-    ctx.fillStyle = "#ff6a2a15";
+    // Center PK ring
+    ctx.strokeStyle = "#ff6a2a66";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(cx, cy, 200, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.fillStyle = "#ff6a2a12";
     ctx.fill();
   }
 

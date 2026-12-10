@@ -3,7 +3,7 @@
   "name": "Ám Lôi Kiếm Tôn",
   "element": "thunder",
   "tier": 3,
-  "version": 2,
+  "version": 3,
   "reference": "assets/thunder_t3/raw/reference_tier3.jpg",
   "inputMap": {
     "LightAttack": {
